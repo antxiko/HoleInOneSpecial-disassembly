@@ -1,0 +1,29 @@
+B 0x4000 ===== LOS GREENS Y LOS HOYOS DE EAST =====
+D 0x4000 0x4187 m_green_1  La vista de cerca del green de forma 1: 27 filas de 21 casillas, comprimida
+D 0x4187 0x42FB m_green_2  La vista de cerca del green de forma 2: 27 filas de 21 casillas, comprimida
+D 0x42FB 0x449D m_green_3  La vista de cerca del green de forma 3: 27 filas de 21 casillas, comprimida
+D 0x449D 0x460C m_green_4  La vista de cerca del green de forma 4: 27 filas de 21 casillas, comprimida
+D 0x460C 0x47D0 m_green_5  La vista de cerca del green de forma 5: 27 filas de 21 casillas, comprimida
+D 0x47D0 0x4991 m_green_6  La vista de cerca del green de forma 6: 27 filas de 21 casillas, comprimida
+D 0x4991 0x4A00 resto_b06_1  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee. Es la rutina que cambia el viento (b00:8A56), de una version mas vieja que las dos
+D 0x5E07 0x60B2 m_este_01  EAST 1: par 4, 374 metros. 39 filas de 21 casillas
+D 0x5C2B 0x5E07 m_este_02  EAST 2: par 3, 187 metros. 27 filas de 21 casillas
+D 0x59AA 0x5C2B m_este_03  EAST 3: par 4, 337 metros. 39 filas de 21 casillas
+D 0x570F 0x59AA m_este_04  EAST 4: par 5, 431 metros. 39 filas de 21 casillas
+D 0x5534 0x570F m_este_05  EAST 5: par 3, 167 metros. 27 filas de 21 casillas
+D 0x527D 0x5534 m_este_06  EAST 6: par 4, 343 metros. 39 filas de 21 casillas
+D 0x4F7C 0x527D m_este_07  EAST 7: par 5, 432 metros. 39 filas de 21 casillas
+D 0x4CB4 0x4F7C m_este_08  EAST 8: par 4, 366 metros. 39 filas de 21 casillas
+D 0x4A00 0x4CB4 m_este_09  EAST 9: par 4, 360 metros. 39 filas de 21 casillas
+D 0x75C5 0x786E m_este_10  EAST 10: par 4, 360 metros. 39 filas de 21 casillas
+D 0x73DB 0x75C5 m_este_11  EAST 11: par 3, 182 metros. 27 filas de 21 casillas
+D 0x70D7 0x73DB m_este_12  EAST 12: par 5, 460 metros. 39 filas de 21 casillas
+D 0x6DF7 0x70D7 m_este_13  EAST 13: par 4, 343 metros. 39 filas de 21 casillas
+D 0x6AEB 0x6DF7 m_este_14  EAST 14: par 4, 341 metros. 39 filas de 21 casillas
+D 0x6913 0x6AEB m_este_15  EAST 15: par 3, 157 metros. 27 filas de 21 casillas
+D 0x6647 0x6913 m_este_16  EAST 16: par 5, 460 metros. 39 filas de 21 casillas
+D 0x6333 0x6647 m_este_17  EAST 17: par 4, 334 metros. 39 filas de 21 casillas
+D 0x6100 0x6333 m_este_18  EAST 18: par 4, 235 metros. 27 filas de 21 casillas
+D 0x60B2 0x6100 resto_b06_2  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee. Trozos de la interrupcion de linea
+D 0x786E 0x7900 resto_b06_3  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee. Trozos de b00:9850 a 98D8, de una version mas vieja
+D 0x7900 0x8000 relleno_b06  Sin usar: todo FF

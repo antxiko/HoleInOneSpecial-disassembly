@@ -1,0 +1,14 @@
+0x4003  # tabla de saltos del principio: nadie la usa desde fuera
+0x4018  # tabla de saltos del principio: nadie la usa desde fuera
+0x433e  # 0x4328 la mete en la pila: es la vuelta
+0x4bf4  # 0x4BD1 la mete en la pila: es la vuelta
+0x4c19  # nadie la llama
+0x4cae  # 0x4C9A la mete en la pila: es la vuelta
+0x4bef  # nadie mas
+0x5430  # tabla 0x5426, por la opcion elegida (CC77), en 0x5425 (jp (hl)): SKIP
+0x5454  # tabla 0x5426: nombre del 1
+0x54dd  # tabla 0x5426: nombre del 2, o que golfista lleva el ordenador
+0x5548  # tabla 0x5426: los palos del 1
+0x5557  # tabla 0x5426: los palos del 2
+0x54e3  # 0x54E6 la mete en la pila: es la vuelta
+0x556f  # 0x556D la mete en BC y luego en la pila: es la vuelta

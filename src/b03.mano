@@ -1,0 +1,6 @@
+B 0x4000 ===== DIBUJOS DE EAST Y LETRAS =====
+D 0x4000 0x71CD h_campo_este  La hoja 0, comprimida: las 256 casillas de los hoyos de EAST, a la linea 0x100. SCREEN 8: un byte por punto
+D 0x71CD 0x7300 resto_b03_1  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee. Al final hay un trozo del motor de la musica, igual que el de b02:4D77
+D 0x7300 0x7B36 h_letras  La hoja 1, comprimida: las flechas del viento, las letras, la bola en sus tamanos, la bandera y la mira. A la linea 0x1B8
+D 0x7B36 0x7C00 resto_b03_2  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee
+D 0x7C00 0x8000 relleno_b03  Sin usar: todo FF

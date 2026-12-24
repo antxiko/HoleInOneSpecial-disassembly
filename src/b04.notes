@@ -1,0 +1,5 @@
+B 0x4000 ===== DIBUJOS DE WEST =====
+D 0x4000 0x72DB h_campo_oeste  La hoja 2, comprimida: las 256 casillas de los hoyos de WEST
+D 0x72DB 0x7400 resto_b04  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee. En 0x7391 hay un trozo del programa tal como se escribio, en ensamblador y con sus comentarios: S (X=31,Y=0). CALL FILBS0, JP SCRON ;SCREEN ON...
+D 0x7400 0x8000 relleno_b04  Sin usar: todo FF
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

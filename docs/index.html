@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hole in One Special - commented disassembly</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Hole in One Special">
+  <p class="claim">Golf in 256 colours: two courses and a tournament against <b>a hundred golfers</b>. Here are <b>all 36 holes drawn from the ROM</b>, how the ball flies, how the computer plays and everything that sounds. And its secrets: <b>MOMOKO</b> and the 18th hole, four keys that hit harder, and a version where <b>the wind blew the wrong way</b>.</p>
+  <p class="ficha">HAL Laboratory - <b>(c) 1987</b> - 128 KB <b>MegaROM</b> - <b>MSX2</b>, SCREEN 8 - SHA-1 <b>facb9677...</b> - the other version <b>3837d3a7...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>There are no screenshots from another emulator here.</b> Every picture comes from <b>reading the ROM</b> or <b>running it</b> on an emulator of ours, operated with the keys.</p>
+<nav><a href="THE-GAME.html">The game</a><a href="THE-HOLES.html">The holes</a><a href="THE-TOURNAMENT.html">The tournament</a><a href="THE-GRAPHICS.html">The graphics</a><a href="THE-SOUND.html">The sound</a><a href="THE-TEXTS.html">The texts</a><span style="opacity:.35">|</span><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a><a href="THE-TWO-VERSIONS.html">The two versions</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html">Under the hood</a><a href="es/" style="margin-left:auto;color:var(--oro)">En castellano</a></nav>
+<section id="numbers">
+  <h2>The cartridge in numbers</h2>
+  <div class="cifras"><div class="cifra"><b>100%</b><span>of the binary explained</span></div><div class="cifra"><b>1,264</b><span>routines and labels</span></div><div class="cifra"><b>48.6%</b><span>of the listing commented</span></div><div class="cifra"><b>20,620</b><span>bytes of code</span></div><div class="cifra"><b>110,452</b><span>bytes of data</span></div><div class="cifra"><b>0</b><span>bytes unidentified</span></div></div>
+</section>
+<section id="pages"><h2>What is inside</h2><div class="hall"><h3>The game</h3><ul><li><a href="THE-GAME.html">The game</a>: how to hit, the green, the weather and the levels.</li><li><a href="THE-HOLES.html">The holes</a>: EAST and WEST, all 36.</li><li><a href="THE-TOURNAMENT.html">The tournament</a>: how the computer and the hundred golfers play.</li><li><a href="THE-GRAPHICS.html">The graphics</a>: the golfer, the clubs and the ground.</li><li><a href="THE-SOUND.html">The sound</a>: the tunes and the effects, to listen to.</li><li><a href="THE-TEXTS.html">The texts</a>: everything it writes, explained.</li></ul></div><div class="hall"><h3>Curiosities</h3><ul><li><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a>: MOMOKO, the extra power and what was left inside.</li><li><a href="THE-TWO-VERSIONS.html">The two versions</a>: what changed, starting with the wind.</li></ul></div><div class="hall"><h3>Under the hood</h3><ul><li><a href="UNDER-THE-HOOD.html">Under the hood</a>: the banks, how a hole is packed, the physics and the tools.</li></ul></div></section>
+<footer><p>This is documentation and preservation work: the code and artwork still belong to their authors and to HAL Laboratory, and the cartridge image is not distributed.</p></footer>

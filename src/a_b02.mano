@@ -1,0 +1,263 @@
+B 0x4000 ===== LA PORTADA =====
+L 0x4000 e_portada
+L 0x4003 e_felicita
+L 0x4006 e_menu
+L 0x4009 portada_empieza  Todo a cero y sube el rotulo
+C 0x4013 los totales, a cero
+C 0x4020 el rotulo, subiendo
+L 0x402C portada_menu  Espera el boton
+C 0x402E la musica de la portada
+C 0x4031 900 cuadros: 15 segundos
+L 0x4034 portada_espera  15 segundos
+C 0x4041 nadie toca nada: la demostracion
+L 0x4048 portada_sale  Calla y vuelve
+L 0x404C portada_con_nombres  Con F1: tambien se escriben los nombres
+L 0x4053 sin_uso_portada  No la llama nadie
+L 0x405C portada_sube  128 pasos de dos lineas
+L 0x4061 portada_sube_paso  Dos lineas
+L 0x4078 portada_fila  La fila que asoma
+L 0x4085 portada_fila_casilla  32 casillas
+L 0x4098 portada_monta  El rotulo y la firma, en la memoria
+C 0x40AE la raya de los dos lados
+C 0x40BC el rotulo, 13 filas de 30
+C 0x40DE y debajo, @1987 HAL LABORATORY
+L 0x40EA copia_bloque  El rotulo, en su sitio del texto
+L 0x40F1 copia_bloque_fila  Y salta a la fila siguiente
+L 0x4102 menu  Corre un poco y salen las tres lineas
+L 0x410A menu_corre  16 lineas, para hacer sitio
+L 0x4115 menu_lineas  PLAYER, GAME y COURSE
+L 0x4134 menu_tecla  Arriba, abajo, izquierda y derecha
+C 0x4141 F1
+L 0x4159 menu_elegido  Se empieza
+C 0x415C el dia que va a hacer, segun el nivel
+L 0x4179 menu_elegido_ya
+L 0x4187 menu_mando  Solo cuando cambia
+C 0x4192 la fila 6, bit 5: F1
+L 0x41A7 menu_sube  A la linea de antes
+L 0x41BB menu_senala  Con el boton rojo
+L 0x41CB menu_quita_senal  Con un blanco
+L 0x41CF menu_baja  A la linea siguiente
+L 0x41DB menu_pinta_todo  Las tres
+L 0x41F2 menu_derecha  La opcion siguiente
+L 0x41FD jugadores_mas  De seis
+L 0x4206 jugadores_pon  La apunta y la pinta
+L 0x4212 contra_el_ordenador  Un jugador y no es por golpes: juega el ordenador
+L 0x4226 juego_mas  De seis
+L 0x422F juego_pon  La apunta y la pinta
+L 0x423D campo_cambia  EAST o WEST
+L 0x4242 campo_pon  Lo apunta y lo pinta
+L 0x424B opcion_pinta  Borra 17 letras y escribe la que toca
+L 0x426B menu_izquierda  La opcion de antes
+L 0x4276 jugadores_menos  De seis
+L 0x4281 juego_menos  De seis
+D 0x428C 0x4292 t_sitios_menu  Fila y columna de las tres lineas
+D 0x4292 0x42B3 x_menu  PLAYER.., GAME  .. y COURSE.., y donde estan
+D 0x42B3 0x431A x_jugadores  1PLAYER AVERAGE a 2PLAYERS PRO., y donde estan
+D 0x431A 0x437D x_juegos_menu  STROKE PLAY, MATCH PLAY y 1DAY a 4DAY TOURNAMENT, y donde estan
+D 0x437D 0x4399 x_campos_menu  EAST PAR 72 y WEST PAR 72, y donde estan
+L 0x4399 pinta_portada  Los bordes, el rotulo y la firma
+C 0x43B0 el rotulo
+D 0x43C6 0x43DB x_firma  @1987 HAL LABORATORY
+L 0x43DB k_texto  DE: hasta un $
+L 0x43E4 bloque  B columnas por C filas
+L 0x43E6 bloque_casilla  Una casilla
+L 0x43F3 casilla_corrida  Contando con lo que ha corrido la pantalla
+L 0x43FF palabra_a_de  DE = la palabra A de HL
+L 0x4408 vuelve_al_menu  Despues de la demostracion
+L 0x442E portada_a_cero  Las opciones, a la primera
+B 0x444B ===== EL FINAL =====
+L 0x444B felicitacion  CONGRATULATIONS, el que ha ganado y lo que hizo cada dia
+C 0x444D la musica del final
+C 0x4473 la pantalla, 17 filas de 30
+C 0x4483 el que ha hecho menos
+L 0x448C felicitacion_quien  El 2
+L 0x4496 felicitacion_pinta  El nombre y el total
+L 0x44B4 felicitacion_dias  Los cuatro dias
+L 0x44D4 hasta_99  Como mucho
+L 0x44E7 hasta_menos_99  Como mucho
+L 0x44F6 pinta_contra_par  Con mas, con menos o con E
+L 0x4505 pinta_contra_par_menos  En negativo
+L 0x4517 pinta_contra_par_ya  El numero y el signo
+L 0x4529 f_dos_cifras  Sin el cero de delante
+L 0x4539 f_una_cifra  Restando
+L 0x4553 f_casilla  Y a la columna siguiente
+D 0x4558 0x46DE p_rotulo  El rotulo HOLE IN ONE SPECIAL: 13 filas de 30 casillas
+D 0x46DE 0x48FA p_felicitacion_vieja  Una pantalla de felicitacion que no se usa: ninguna instruccion lleva su direccion
+D 0x48FA 0x4AF8 p_felicitacion  CONGRATULATIONS, 4DAY TOURNAMENT CHAMPION: 17 filas de 30 casillas
+D 0x4AE3 0x4B00 relleno_b02_1  Sin usar: todo FF
+B 0x4B00 ===== EL SONIDO =====
+L 0x4B00 e_sonido_empieza
+L 0x4B03 e_suena
+L 0x4B0C sonido_empieza  Nada suena
+C 0x4B1D 0x22: lo que dura un tiempo
+L 0x4B2B espera_sonido  Hasta que acabe lo que suena
+L 0x4B32 suena_guardando  Sin tocar los registros
+L 0x4B3E suena_ya  A: la pista. 80 o mas, nada
+L 0x4B48 suena_mira  Solo entra si manda igual o mas que lo que suena
+C 0x4B51 28: seria la musica de fondo, pero ninguna pista lo lleva
+L 0x4B64 fondo_nuevo  No llega nunca
+L 0x4B88 suena_ya_estaba  Las musicas no vuelven a empezar
+L 0x4B8D suena_nueva  Desde el principio
+C 0x4B91 que canales coge
+C 0x4B9E donde empieza
+L 0x4BB4 sonido_cuadro  Una vez por cuadro
+C 0x4BCD aun dura la nota
+L 0x4BE4 sonido_mezcla  Junta los dos juegos de registros y los manda al PSG
+C 0x4BFF el ruido
+L 0x4C0A sonido_canal_a  El del efecto o el del fondo
+L 0x4C1D sonido_canal_a_ya
+L 0x4C2F sonido_canal_b  El del efecto o el del fondo
+L 0x4C47 sonido_canal_c  El del efecto o el del fondo
+L 0x4C5F sonido_ruido  El del efecto o el del fondo
+L 0x4C71 sonido_manda  Once registros
+L 0x4C7A sonido_manda_uno  Un registro
+L 0x4C84 sonido_envolvente  Solo si es nueva: la forma y lo que dura
+L 0x4C9E fondo_cuadro  Lo que suena por debajo
+C 0x4CA2 aqui deberia haber un salto condicionado: asi la musica de fondo no suena nunca
+L 0x4CA5 sin_uso_fondo  El motor de una musica de fondo a la que no llega nadie
+L 0x4CB2 sin_uso_fondo_nota
+L 0x4CC9 silbido  Lo que suena la bola al volar: la nota, por la altura
+C 0x4CD9 en el suelo no suena
+C 0x4CDF un cuadro mas fuerte y otro mas flojo
+L 0x4CE3 silbido_volumen  El de los dos canales
+C 0x4CEC y el segundo canal, algo mas grave
+L 0x4CFA silbido_nota  339 menos ocho veces la altura
+L 0x4D09 partitura  Hasta la siguiente espera
+C 0x4D0C 40, 80 y C0: una nota en el canal A, B o C
+C 0x4D1B la nota, en la tabla
+L 0x4D2E partitura_espera  00 a 1F: cuadros que dura. El 1F, un tiempo
+L 0x4D3D partitura_registro  20 a 2F: ese registro del PSG
+C 0x4D46 el 2D es la forma de la envolvente
+L 0x4D52 partitura_ordenes  Las que no son notas
+C 0x4D54 39: solo ruido
+L 0x4D5A partitura_3b
+L 0x4D62 partitura_3d
+L 0x4D6A partitura_3f
+L 0x4D70 partitura_mezcla  Al mezclador
+L 0x4D77 partitura_calla  3E: los tres canales, callados
+L 0x4D8B partitura_salta  33: sigue en otro sitio
+L 0x4D97 partitura_llama  34: un trozo que se repite
+L 0x4DAE partitura_vuelve  35
+L 0x4DBF partitura_repite  36: cuantas veces
+L 0x4DDF partitura_repite_fin  37
+L 0x4DF1 partitura_repite_ya  La ultima vuelta
+L 0x4DFB partitura_volumen  30, 31, 32: sube o baja el volumen
+L 0x4E0F partitura_volumen_tope  De 0 a 16
+L 0x4E1E partitura_tono  38, 3A, 3C: sube o baja la nota
+L 0x4E47 apunta_registro  En el juego que toque
+L 0x4E5C apunta_registro_fondo  En el del fondo
+L 0x4E68 lee_registro  Del juego que toque
+L 0x4E7D lee_registro_fondo  Del del fondo
+D 0x4E89 0x4F07 t_notas  Los periodos del PSG, 63 notas
+D 0x4F07 0x4F33 t_pistas  Donde empieza cada una de las 22
+D 0x4F33 0x4F49 t_mandan  Lo que manda cada pista: 0A las dos primeras, 1E las musicas y 14 los efectos
+D 0x4F49 0x4F5F t_canales  Que canales coge cada una: los tres, o tambien el ruido
+D 0x4F5F 0x5D1A m_pistas  Las partituras
+D 0x5D1A 0x5E00 ceros_b02  Sin usar: todo 0
+D 0x5E00 0x6200 relleno_b02_2  Sin usar: todo FF
+D 0x792E 0x7996 resto_b02  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee
+D 0x7996 0x8000 relleno_b02_3  Sin usar: todo FF
+D 0x6200 0x792E h_portada  La hoja 5, comprimida: el rotulo, los nombres de la portada y el final
+C 0x402C la musica de la portada
+C 0x4043 la demostracion
+C 0x405F 256 lineas
+C 0x4067 una fila entera?
+C 0x4083 32 casillas
+C 0x40A4 todo blancos
+C 0x40A6 1.024 casillas
+C 0x40C2 13 filas de 30
+C 0x413C F1
+C 0x4145 arriba
+C 0x4149 abajo
+C 0x414E derecha
+C 0x4153 izquierda
+C 0x4170 sol?
+C 0x4175 nubes?
+C 0x4198 F1
+C 0x419E la misma de antes?
+C 0x41BB el boton rojo
+C 0x41CB un blanco
+C 0x41D4 tres lineas
+C 0x4201 seis opciones
+C 0x422A seis
+C 0x4240 el otro
+C 0x4253 17 letras
+C 0x427D la ultima
+C 0x4288 la ultima
+C 0x4399 30 filas
+C 0x43B2 13 filas de 30
+C 0x440E la musica
+C 0x4487 cual lleva menos?
+C 0x44A2 el nombre
+C 0x44B0 los dias del 2
+C 0x44B4 cuatro
+C 0x44CB cuatro columnas
+C 0x44D9 99
+C 0x44FF E, de empatado con el par
+C 0x450F menos
+C 0x4515 99
+C 0x4520 una sola cifra?
+C 0x4542 un cero?
+C 0x4B4C lo que manda cada una
+C 0x4B58 mas o menos que lo que suena?
+C 0x4B5E una musica?
+C 0x4B8D los canales que coge
+C 0x4BAD empieza en el cuadro que viene
+C 0x4BE4 el juego del fondo
+C 0x4C75 del registro 10 al 0
+C 0x4C8B la forma
+C 0x4C92 y lo que dura
+C 0x4CC9 los dos primeros canales, sin ruido
+C 0x4CE1 volumen 14 o 15
+C 0x4CE6 el otro, al reves
+C 0x4CF2 mas grave
+C 0x4D0A una nota?
+C 0x4D14 cual
+C 0x4D2F un registro?
+C 0x4D34 un tiempo?
+C 0x4D3E otras ordenes?
+C 0x4D42 que registro
+C 0x4D52 los tres canales, solo tono
+C 0x4D56 tono en los tres
+C 0x4D5E tono y ruido en el A
+C 0x4D66 tono, y ruido en el A y el B
+C 0x4D6E tono y ruido en los tres
+C 0x4D70 el mezclador
+C 0x4D7F seis registros
+C 0x4DC5 un tiempo?
+C 0x4DFF que canal
+C 0x4E01 su volumen
+C 0x4E07 el que tiene
+C 0x4E0F mas de 16?
+C 0x4E1E el tono de que canal
+D 0x417E 0x4187 t_dia_que_hace_menu  Por nivel: 70, 20 y 10 por ciento; 60, 25 y 15; y 50, 30 y 20. Pero se comparan como si fueran sumando: el segundo no sale nunca
+L 0x4B09 e_sonido_cuadro
+L 0x4B06 e_espera_sonido  Nadie la usa desde fuera
+L 0x40B5 portada_monta_40B5
+L 0x40E1 portada_monta_40E1
+L 0x40F4 copia_bloque_fila_40F4
+L 0x419A menu_mando_419A
+L 0x41B1 menu_sube_41B1
+L 0x41BD menu_senala_41BD
+L 0x41D9 menu_baja_41D9
+L 0x4222 contra_el_ordenador_4222
+L 0x4257 opcion_pinta_4257
+L 0x43A3 pinta_portada_43A3
+L 0x44B9 felicitacion_dias_44B9
+L 0x44E4 hasta_99_44E4
+L 0x44E5 hasta_99_44E5
+L 0x44F3 hasta_menos_99_44F3
+L 0x44F4 hasta_menos_99_44F4
+L 0x4511 pinta_contra_par_menos_4511
+L 0x4525 pinta_contra_par_ya_4525
+L 0x452F f_dos_cifras_452F
+L 0x453B f_una_cifra_453B
+L 0x454D f_una_cifra_454D
+L 0x4BCD sonido_cuadro_4BCD
+L 0x4D3B partitura_espera_4D3B
+L 0x4D4C partitura_registro_4D4C
+L 0x4D81 partitura_calla_4D81
+L 0x4D87 partitura_calla_4D87
+L 0x4DCC partitura_repite_4DCC
+L 0x4E15 partitura_volumen_tope_4E15
+L 0x4E35 partitura_tono_4E35

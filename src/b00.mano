@@ -1,0 +1,1328 @@
+D 0x8000 0x8010 cabecera  AB, INIT 0x4040 y nada mas
+B 0x8010 ===== LAS ENTRADAS QUE USAN LOS OTROS BANCOS =====
+L 0x8010 k_rellena  Un rectangulo de un color
+L 0x8013 k_casilla  Una casilla de la hoja
+L 0x8016 k_azar  Un numero al azar
+L 0x8019 k_mando  Lo que se pulsa: direccion, FF el boton, FE la tecla GRAPH o el boton B
+L 0x801C k_corre_dos  El campo, dos lineas
+L 0x801F k_suena  Una pista
+L 0x8022 k_con_scroll  La fila de una casilla, contando con lo que ha corrido
+L 0x8025 k_enciende  La pantalla
+L 0x8028 k_apaga  La pantalla
+L 0x802B k_pon_mira  El recuadro de elegir
+L 0x802E k_quita_mira  Y quitarlo
+L 0x8031 k_cuadro  Espera uno
+L 0x8034 k_distancia  La raiz de la suma de los cuadrados
+L 0x8037 k_rumbo  El rumbo de dos componentes
+L 0x803A k_golpe  Un golpe, de prueba
+L 0x803D k_banco  Pone un banco
+B 0x8040 ===== EL ARRANQUE =====
+L 0x8040 init  INIT: la cabecera apunta a 0x4040, que al encender es este mismo banco. Pone el cartucho tambien en 0x8000 y salta alli
+C 0x8040 en que ranura esta el programa
+C 0x8045 los dos bits de la pagina 1
+C 0x8054 la subranura
+C 0x8058 la pagina 2
+C 0x8060 a partir de aqui, en 0x8000
+L 0x8063 arranca  Todo a cero, los ganchos y los dibujos
+C 0x8080 el banco 2
+C 0x8083 el sonido, callado
+C 0x808B un RST 30h
+C 0x809A la interrupcion de cuadro
+C 0x80A0 y la de linea
+C 0x80A8 SCREEN 8: 256 colores
+C 0x80B0 sin interrupcion de linea
+C 0x80B9 las letras
+C 0x80BC la columna de la izquierda
+C 0x80CC las tres franjas del borde, negras
+C 0x80F4 WAIT
+C 0x80F7 fila 8 del teclado
+C 0x80FE pulsadas a la vez la barra, HOME, INS y DEL?
+C 0x8102 si: se empezara en el hoyo 18
+C 0x8105 y en vez de WAIT, MOMOKO
+C 0x810B las tablas de cuentas
+C 0x810E los dibujos
+L 0x8111 otra_partida  Todo a cero, y a la portada
+C 0x812A los dos nombres, llenos de $: vacios
+C 0x8135 los palos: todos
+C 0x8145 menos cuatro
+C 0x815A a la bolsa del 2, lo mismo
+L 0x815A portada  Los dibujos de la portada y el menu
+C 0x8169 el azar empieza por lo que haya tardado en pulsarse
+C 0x816C la portada; vuelve al elegir, o a los 15 segundos
+L 0x816F portada_ya  Y si nadie toca nada, la demostracion
+C 0x8172 1 si toca la demostracion
+C 0x8178 la demostracion
+C 0x8190 y luego, otra vez el menu
+L 0x8195 empieza_dia  Se empieza a jugar
+B 0x8199 ===== UN DIA DE JUEGO =====
+L 0x8199 dia_de_juego  18 hoyos
+C 0x8199 nombres, palos y cuentas a cero
+C 0x819C el hoyo
+C 0x819F las bolas, al tee
+C 0x81A5 lo pinta
+C 0x81AB el viento
+L 0x81AE turno_cuenta  Un golpe mas, y a jugar
+L 0x81B1 turno  Quien juega, con que y como
+C 0x81BC donde tiene la bola
+C 0x81D3 el ordenador va perdiendo o empatando?
+C 0x81E0 apunta, elige el palo y mide la fuerza
+C 0x81E4 se ha cancelado
+C 0x81F7 el ordenador decide
+L 0x81FD turno_golpe  Se ha golpeado, o se ha pedido la tabla
+C 0x8203 GRAPH o el boton B: la tabla de resultados
+C 0x820D la tabla
+L 0x8241 empieza_en_el_18  Con las cuatro teclas pulsadas: los tres primeros dias, todo a 4 golpes, y se empieza en el hoyo 18
+C 0x8249 el truco: rellena desde lo que haya en BC por encima
+C 0x824F los golpes ya dados
+C 0x8251 el hoyo 18
+L 0x8259 golpea  La golfista y la bola
+C 0x825E la golfista
+C 0x8266 la bola, hasta que se para
+C 0x8274 fuera de limites: otro golpe de castigo
+C 0x827A y en el agua, tambien
+L 0x8289 sigue_por_golpes  Quien va ahora, jugando por golpes
+C 0x828C con dos jugadores se turnan
+C 0x8293 ha acabado?
+L 0x829B sigue_dos  El que este mas lejos
+C 0x82A1 el 1 no ha acabado
+C 0x82A9 ni el 2
+L 0x82B1 pasa_el_turno  Al que este mas lejos
+C 0x82BC quita y pone las dos bolas
+L 0x82E0 sigue_por_hoyos  Match play: se acaba en cuanto uno ya no puede empatar
+C 0x831B el golpe que le faltaba
+L 0x831F hoyo_ganado  Ya han acabado los dos: quien gana el hoyo
+C 0x8326 a ver quien ha sacado menos
+C 0x8332 en el desempate, el primero que gana un hoyo gana
+L 0x835A hoyo_del_2  Lo gana el 2
+L 0x8382 hoyos_que_quedan  Si la ventaja es mayor que los hoyos que quedan, se acabo
+C 0x8392 18 menos el hoyo
+L 0x83A6 hoyo_acabado  Lo suma al total
+C 0x83AC el par de los 18 de EAST
+C 0x83B5 y los de WEST
+C 0x83C5 golpes menos par
+L 0x83CA hoyo_acabado_1  Al total del 1
+L 0x83EA hoyo_acabado_2  Al total del 2
+L 0x8402 hoyo_siguiente  El que toca
+C 0x8405 los palos con los que se sale
+C 0x842E en un torneo, los demas golfistas avanzan
+C 0x843F el campo corre hasta el hoyo siguiente
+C 0x8451 18: se acabo el dia
+C 0x845C por hoyos y empatados: desempate
+L 0x8467 desempate  PLAY OFF, desde el hoyo 16
+C 0x847E un rato
+C 0x8488 el hoyo 16
+L 0x849D dia_acabado  Los 18, o ya no se puede empatar
+C 0x84BA en el torneo: hay empate en cabeza?
+C 0x84C6 HOLE OUT
+C 0x84CE la musica de fin de dia
+L 0x8501 dia_acabado_corte  Pasa el corte?
+C 0x8527 a los dos dias, solo pasan los 50 primeros
+C 0x8533 esta entre los 50?
+L 0x8555 corte_visto  Si no lo ha pasado nadie, se acabo
+L 0x8560 otro_dia  NEXT DAY
+C 0x8584 el otro campo
+L 0x859C torneo_acabado  Hay campeon?
+C 0x85A5 ha ganado el ordenador: sin felicitacion
+L 0x85AB felicita  CONGRATULATIONS, y hasta que se pulse
+L 0x85CB a_la_portada  Se acabo la partida
+L 0x85D6 apunta_golpes  Los del hoyo, en la tabla de los dias
+C 0x85E0 el dia, por 18
+C 0x85F5 el del 2, 72 mas alla
+B 0x85FB ===== LA DEMOSTRACION =====
+L 0x85FB demostracion  Ensena los hoyos de un campo, uno tras otro. La vez siguiente, el otro campo
+C 0x8638 un hoyo
+C 0x864D otro viento
+C 0x8664 pulsado: fuera
+B 0x8678 ===== LO QUE HACE FALTA PARA UN HOYO =====
+L 0x8678 prepara_dia  Todo a cero, el campo, y en el primer dia, los nombres y los palos
+C 0x86CC el par de cada hoyo, cuatro veces
+C 0x86DA el campo contrario, en los dias pares
+C 0x86FC los nombres y los palos
+C 0x8713 la pantalla de los nombres
+C 0x8716 reparte el torneo
+L 0x8719 primer_palo  El primero que lleva cada uno
+L 0x8730 primer_palo_busca  Salta los que no lleva
+L 0x8738 carga_hoyo  El mapa del hoyo, el del green y donde estan el agujero y el tee
+C 0x8747 tres bytes por hoyo
+C 0x8752 la forma del green
+C 0x875F el tee, 0x6A mas alla
+C 0x8768 el agujero, en uno de cuatro sitios
+C 0x8771 ocho bytes por forma de green
+C 0x878E donde cae ese agujero en el hoyo
+C 0x87AA 18 mas: los de WEST
+C 0x87B4 el banco 6 o el 7
+C 0x87C9 los greens estan en el 6
+D 0x87DB 0x8811 t_greens_este  Por hoyo de EAST: la forma del green, de 1 a 6, y donde esta en el hoyo, X e Y
+D 0x8811 0x8847 t_greens_oeste  Lo mismo, de WEST
+D 0x8847 0x887D t_tees_este  Donde esta el tee de cada hoyo de EAST: X, y la Y en dos bytes
+D 0x887D 0x88B3 t_tees_oeste  Lo mismo, de WEST
+D 0x88B3 0x88E3 t_agujeros  Los cuatro sitios en los que puede estar el agujero, en cada forma de green
+D 0x88E3 0x8913 t_agujeros_en_el_hoyo  Los mismos sitios, vistos en el hoyo entero
+L 0x8913 mensaje_del_golpe  Donde ha quedado, o lo que ha hecho en el hoyo
+C 0x8920 no ha acabado: el suelo
+C 0x892E un solo golpe: HOLE IN ONE
+C 0x8951 golpes menos par
+C 0x895D par
+C 0x8973 birdie
+C 0x8978 eagle
+C 0x897D albatros
+L 0x897F mensaje_en_el_green  ON y los golpes
+L 0x89A1 mensaje_del_suelo  FAIRWAY, ROUGH, BUNKER, WATER HAZARD u OB
+L 0x89B8 mensaje_pon  Lo escribe, espera y suena
+C 0x89BE un segundo
+C 0x89C5 su musiquilla
+L 0x89C8 mensaje_quita  Y lo borra
+L 0x89D0 un_golpe_mas  Suma un golpe al que juega
+C 0x89DB 255 como mucho
+L 0x89DF pantalla_lisa  Todo de un color, con la raya de los lados
+L 0x8A13 columna_de_casillas  32 casillas hacia abajo
+B 0x8A1C ===== EL VIENTO =====
+L 0x8A1C viento_del_hoyo  El rumbo y la fuerza, al azar. Mas fuerte cuanto mas alto es el nivel
+C 0x8A24 en AVERAGE, menos de 4
+C 0x8A28 y si no, menos de 12
+L 0x8A3B cuesta_del_green  Hacia donde cae el green, y cuanto
+C 0x8A4A en AVERAGE, hasta 3
+L 0x8A56 cambia_el_viento  Cada 180 cuadros, si el azar cae cerca de lo que hay
+C 0x8A6B 180 cuadros
+C 0x8A7E lo que cambia el rumbo
+C 0x8A85 dos de dieciseis, como mucho
+C 0x8A9C y la fuerza, menos de 4
+L 0x8ABC pon_dos_cifras  Las decenas y las unidades
+C 0x8AD5 divide restando 10
+C 0x8AE8 sin el cero de delante
+B 0x8AFF ===== LOS LETREROS =====
+L 0x8AFF letrero_del_golpe  A: cual. ALBATROSS, EAGLE, BIRDIE...
+C 0x8B12 DOUBLE y TRIPLE llevan debajo BOGEY
+D 0x8B22 0x8B44 t_letreros  Donde esta cada uno de los 17
+D 0x8B44 0x8BE9 x_letreros  HOLE IN ONE, ALBATROSS, EAGLE, BIRDIE, PAR, BOGEY, DOUBLE, TRIPLE, ON, FAIRWAY, ROUGH, BUNKER, WATER HAZARD, OB, HOLE OUT, PLAY OFF y NEXT DAY
+D 0x8BE9 0x8BEE x_wait  WAIT, mientras se cargan los dibujos
+D 0x8BEE 0x8BF5 x_momoko  MOMOKO: sale en vez de WAIT con la barra, HOME, INS y DEL pulsadas al encender
+L 0x8BF5 letrero  DE: el texto, hasta un FF. Un 0A baja de linea y un 9F es un blanco
+L 0x8C01 letrero_linea  Apunta donde empieza la linea
+L 0x8C02 letrero_letra  Una letra, o lo que mande
+C 0x8C1B la hoja que habia
+B 0x8C32 ===== LAS BOLAS, LA MIRA Y LA BANDERA: DIBUJOS SUELTOS =====
+L 0x8C32 pon_bola  En L y H. A: lo alta que va, que la hace mas grande. Guarda antes lo que hay debajo
+C 0x8C38 nadie ha golpeado aun?
+C 0x8C64 fuera de lo que se ve
+C 0x8C7E corta la pantalla por debajo de la bola, para que no parpadee
+C 0x8C86 quita la de antes
+C 0x8CAC y la guarda
+C 0x8CC7 la bola del 1 es blanca y la del 2, de otro color
+L 0x8CFA quita_bola  Devuelve lo que habia debajo
+L 0x8D29 quita_bola_ya  La del que se diga
+L 0x8D59 quita_bola_del_2  Su fondo esta aparte
+L 0x8D6D quita_las_dos_bolas  Y la flecha
+L 0x8D88 pon_mira  Guarda el fondo y la pinta
+L 0x8DA4 quita_mira  Devuelve lo que habia debajo
+L 0x8DBF pon_flecha  Hacia donde se apunta
+L 0x8DDB quita_flecha  Devuelve lo que habia debajo
+L 0x8DF6 pon_efecto  La marca de donde se golpea la bola
+L 0x8E12 quita_efecto  Devuelve lo que habia debajo
+L 0x8E2D pon_bandera  La del agujero, en el hoyo o en el green
+C 0x8E45 en el green es solo el agujero
+L 0x8E4D pon_bandera_en_el_hoyo  El palo y la tela
+L 0x8E89 se_ve_la_linea  Acarreo si la Y de H esta fuera de lo que se ve
+L 0x8EAB se_ha_corrido  Acarreo si esa linea ya no se ve
+B 0x8EB3 ===== LA BARRA DE FUERZA DEL ORDENADOR =====
+L 0x8EB3 barra_del_ordenador  Sube y baja unas cuantas veces y para donde ha decidido
+C 0x8EC1 de una a cuatro veces
+L 0x8EED barra_sube  De vacia a llena
+C 0x8F02 aqui es
+L 0x8F1F barra_baja  Y de llena a vacia
+L 0x8F4C barra_parada  Ya esta en su sitio
+B 0x8F50 ===== LAS TABLAS DE RESULTADOS =====
+L 0x8F50 ensena_resultados  La tarjeta, y en un torneo la clasificacion
+C 0x8F6E la tarjeta del dia
+L 0x8F71 resultados_espera  Hasta que se pulse
+C 0x8F7F el boton, y no es torneo: fuera
+L 0x8F87 resultados_otro_dia  Cualquier direccion ensena el dia de antes
+L 0x8F9A resultados_torneo  Ahora, la clasificacion
+C 0x8FA5 la clasificacion
+C 0x8FA8 centrada en el 1
+C 0x8FBA y luego en el 2
+L 0x8FC7 resultados_tecla  Arriba o abajo corren la lista
+B 0x8FD8 ===== LOS MAPAS Y LOS DIBUJOS, COMPRIMIDOS =====
+L 0x8FD8 despliega_hoyo  A 0xC0F6
+C 0x8FF3 39 filas en vez de 27
+L 0x9005 busca_mapa  HL = el puntero de la tabla DE
+L 0x9014 despliega_green  A 0xD3B9
+L 0x902C despliega  21 bytes por fila. BE n v: n veces v. AF a BD: de 2 a 16 veces el 0. BF: el que sigue, tal cual. Y todo, en xor con la fila de arriba
+L 0x9035 despliega_empieza  Con la fila de arriba a cero
+L 0x903B despliega_otro  Un byte del guion
+C 0x9048 el que sigue, tal cual
+L 0x9057 despliega_repite  Tantas veces el que sigue
+L 0x906C despliega_ceros  De 2 a 16 ceros: lo mismo que arriba
+L 0x907F byte_del_guion  El siguiente
+L 0x9082 pon_en_xor  Con el de arriba
+C 0x908C fin de la fila
+C 0x909B en las hojas, salta media linea
+D 0x9134 0x9140 t_mapas_green  Donde esta el mapa de cada green, en el banco 6
+D 0x9140 0x9188 t_mapas  Donde esta cada hoyo: 18 de EAST en el banco 6 y 18 de WEST en el 7
+D 0x9188 0x91AC t_altos  Cuantas filas tiene: 27 o 39
+D 0x91AC 0x91BC t_hojas  Donde esta cada hoja de dibujos, en su banco
+L 0x90AD abre_hoja  A: cual
+L 0x90C7 trozo_de_hoja  Una fila de 32 casillas. Acarreo cuando acaba
+C 0x90D9 ocho filas
+L 0x90EA trozo_de_hoja_ya  Primero las ocho lineas de los puntos pares y luego las de los impares
+L 0x9119 borra_fila_de_antes  128 ceros
+L 0x9124 apunta_las_dos  La que se lee, y donde se escribe
+B 0x91BC ===== EL MANDO Y EL TECLADO =====
+L 0x91BC mando  A: 1 a 8 la direccion, FF el boton, FE la tecla GRAPH o el boton B. 0 y Z, nada
+C 0x91C1 la barra
+C 0x91CD y los dos botones del mando
+L 0x91ED mando_lee  La barra, o un boton, o una direccion
+C 0x91F5 el teclado o el mando 1
+L 0x9201 tecla_graph  Fila 6, bit 2: GRAPH
+C 0x9202 la fila 6
+C 0x9207 GRAPH
+L 0x920B tecla_stop  Fila 7, bit 4: STOP. Z si esta pulsada
+L 0x9213 espera_a_soltar  Hasta que no se pulse nada
+L 0x921E espera_b_o_tecla  B cuadros, o hasta que se pulse
+B 0x9229 ===== EL VDP =====
+L 0x9229 vdp_listo  Espera a que acabe la orden de antes
+C 0x922D S#2
+C 0x9237 bit 0: ocupado
+L 0x9244 vdp_orden  B registros desde HL, a partir del R#A
+L 0x9249 vdp_orden_di  Lo mismo, con las interrupciones cortadas
+C 0x9252 R#17
+L 0x925D sin_uso_lee_s2  No la llama nadie: lee S#A
+L 0x927A escribe_reg  R#E = A
+L 0x928B punto_de_barra  Una rayita vertical de la barra de fuerza
+C 0x929A PSET
+L 0x92B7 sin_uso_point  No la llama nadie: lee un punto
+L 0x92E8 sin_uso_linea  No la llama nadie: una linea entre dos puntos
+L 0x931C sin_uso_linea_mide  Solo la llama la de antes
+L 0x9337 sin_uso_resta
+L 0x9342 sin_uso_neg
+L 0x934B rellena  Un rectangulo: HL y BC, X y ancho; HL' y BC', Y y alto; A, el color
+C 0x9360 HMMV
+L 0x9374 copia  Un rectangulo de la pantalla a otro sitio
+C 0x9374 HMMM
+L 0x93A1 copia_calando  Lo mismo, pero el color 0 no se copia
+C 0x93A1 LMMM con TIMP
+L 0x93CE modo  CHGMOD, sin sprites, y apunta los puertos del VDP
+C 0x93D4 sin sprites
+C 0x93DB el puerto de leer del VDP, que lo dice la BIOS
+L 0x93E8 sube  Un rectangulo, desde la memoria, byte a byte
+C 0x93E8 HMMC
+C 0x9411 R#44, sin avanzar
+L 0x9431 sube_bucle  Espera a que el VDP pida otro byte
+C 0x9432 el estado
+L 0x9441 sube_otro  Aun no: ha acabado la orden?
+L 0x9452 enciende  La pantalla
+C 0x9457 el bit 6 de R#1
+L 0x9465 apaga  La pantalla
+L 0x9478 carga_dibujos  Las hojas: el campo, la golfista, el marcador y las letras
+C 0x947B desde la linea 0x140
+C 0x9488 0x178
+L 0x9495 carga_letras  0x1B8
+L 0x94A7 carga_hoja_del_campo  La de EAST o la de WEST
+L 0x94B6 carga_hoja_de_tablas  La tarjeta, la clasificacion y los nombres
+L 0x94BC carga_hoja_de_portada  El rotulo y el final
+L 0x94C2 carga_hoja_del_green  Las casillas de la vista de cerca
+L 0x94C6 carga_hoja_en_100  En la linea 0x100 de la memoria de video
+L 0x94CC carga_hoja_en  En la linea que se diga
+L 0x94DA carga_hoja_trozo  Ocho veces
+L 0x94E8 sube_trozo  256 x 8 puntos
+L 0x9502 sin_uso_punto  No la llama nadie: un punto
+L 0x9535 sin_uso_lee_punto  No la llama nadie
+L 0x9543 con_scroll  HL: fila y columna. Le suma lo que ha corrido la pantalla
+L 0x955F con_scroll_ya  No ha corrido nada
+L 0x9562 con_scroll_y  Lo mismo, con la Y en puntos
+L 0x9572 casilla  A: cual. H, la fila, y L, la columna. La copia de la hoja que diga CC3A
+C 0x957B las cinco bits bajos, la columna de la hoja
+C 0x9582 las del campo, en la linea 0x100
+L 0x95D0 tapa_y_dibujo  Guarda lo que hay debajo y pinta encima
+L 0x95D3 dibujo  Una casilla en cualquier punto, calando
+C 0x9602 parte de abajo sale por arriba?
+L 0x9618 dibujo_partido  La mitad arriba y la mitad abajo
+L 0x9650 guarda_fondo  8 x 8 puntos, aparte
+L 0x9679 guarda_fondo_partido  Por si cae en el borde de la pagina
+L 0x96B4 devuelve_fondo  Los 8 x 8 puntos, a su sitio
+L 0x96DE devuelve_fondo_partido  Por si cae en el borde de la pagina
+B 0x971C ===== LAS INTERRUPCIONES =====
+L 0x971C cada_cuadro  H.TIMI
+C 0x971E ya estaba dentro
+C 0x9738 y los registros de repuesto
+C 0x9749 que ha pasado un cuadro
+C 0x9753 la cuenta del viento
+C 0x9758 el banco 2
+C 0x975B la musica
+C 0x975E y el que hubiera
+L 0x9774 cada_cuadro_fin  Devuelve los registros
+L 0x9785 cada_cuadro_nada  Ya se estaba dentro
+L 0x9787 linea_de_corte  H.KEYI
+C 0x979B S#1
+C 0x97AD bit 0: es la de linea
+C 0x97B1 avisa
+L 0x97B6 linea_de_corte_no  Vuelve a mirar S#0
+L 0x97C4 linea_de_corte_fin  Devuelve los registros
+L 0x97C7 escribe_reg_di  Sin tocar las interrupciones
+L 0x97D6 espera_cuadro  Hasta la siguiente interrupcion
+L 0x97E3 espera_linea  Hasta que el haz pase por la linea del corte
+L 0x97EF pon_linea_de_corte  Por debajo de la bola, si cabe
+C 0x9826 R#19
+L 0x9831 espera_b  B cuadros
+L 0x9837 pon_banco  A: el que se ve en 0x4000
+L 0x9840 vuelve_al_banco  El que habia antes de la interrupcion
+L 0x984B suena  A: la pista. Salta al banco 2 y vuelve
+L 0x9860 azar  Once vueltas: cada una mete un bit que sale de otros cuatro
+B 0x987E ===== EL CAMPO, QUE CORRE =====
+L 0x987E campo_en_blanco  Sube el campo de la memoria y lo deja listo
+L 0x988E campo_en_blanco_fila  Una fila cada vez
+L 0x98A8 columna_del_marcador  Diez casillas lisas
+D 0x98C7 0x98D1 x_fila_vacia  Una fila del marcador, vacia
+L 0x98D1 repinta_campo  Desde la fila que toque
+L 0x98EF pinta_campo_entero  Desde arriba, sin correr
+L 0x9918 pinta_mapa  27 filas de 21 casillas, desde DE
+L 0x991D pinta_filas  C filas de 21
+L 0x992E corre_al_hoyo_siguiente  Sube hasta el borde y entra en el que viene
+L 0x9932 corre_hasta_arriba  Lo que quede de este
+L 0x9957 corre_carga_el_siguiente  Ya no queda: el otro
+L 0x9972 corre_27_filas  Una pantalla entera
+L 0x9989 corre_ocho  Una fila de casillas. Acarreo si no hay mas campo
+L 0x99C3 corre_abajo  Una fila mas abajo, si la hay
+L 0x99F1 corre_arriba  Una fila mas arriba, si la hay
+L 0x9A1C corre_dos  Dos lineas: R#23
+L 0x9A4C mira_el_campo  Con la direccion hacia abajo desde el ultimo palo: ensena el hoyo hasta el final, y espera
+C 0x9A74 PUSH TRIGER KEY
+D 0x9AAE 0x9AC1 x_push_triger  "PUSH TRIGER KEY", con una G de menos
+L 0x9AC1 acerca_el_green  Cambia a la vista de cerca
+L 0x9AF4 aleja_el_green  Vuelve a la vista del hoyo entero
+L 0x9B15 corre_varias  B filas
+B 0x9B55 ===== LA GOLFISTA =====
+L 0x9B55 marco_de_la_golfista  El hueco en el que sale
+L 0x9B7A anima_golfista  Cuatro series: el putter, el sand wedge, el golpe flojo y el fuerte
+C 0x9B7D el putter
+C 0x9B83 el 17 y el 18
+C 0x9B8E con menos de 20 de potencia
+C 0x9B98 con menos de 35
+L 0x9B9F anima_otra  Dibujo y cuadros, hasta un FF
+C 0x9BB1 y al dar, el sonido del golpe
+C 0x9BB9 en la arena suena distinto
+C 0x9BC4 y con el putter
+C 0x9BCC con efecto hacia atras suena mas seco
+D 0x9BEB 0x9C00 t_golpe_fuerte  La golfista: dibujo y cuadros, hasta un FF
+D 0x9C00 0x9C11 t_golpe_medio  Lo mismo, con menos vuelta
+D 0x9C11 0x9C20 t_golpe_corto  Lo mismo, para el golpe flojo
+D 0x9C20 0x9C29 t_golpe_putter  Lo mismo, con el putter
+L 0x9C29 pinta_golfista  A: el dibujo. Solo cambia las casillas distintas
+L 0x9C62 marco_arriba_y_abajo  El cielo y la hierba
+L 0x9C82 ocho_iguales  Ocho veces la misma casilla
+D 0x9C89 0x9CA3 t_golfista  Donde esta cada uno de los 13 dibujos
+D 0x9CA3 0x9F7B d_golfista  Los 13, de 7 filas de 8 casillas de su hoja
+B 0x9F7B ===== EL MARCADOR =====
+L 0x9F7B pinta_marcador  Los puntos, los golpes y el viento
+L 0x9F97 pinta_viento  O la cuesta, en el green
+L 0x9FC7 pinta_viento_flecha  Cuatro casillas, segun el rumbo
+C 0x9FFC sin viento no hay flecha
+C 0xA005 el rumbo, en dieciseis
+L 0xA049 b_casillas  B casillas seguidas, desde DE
+L 0xA052 pinta_puntos  Lo de cada uno contra el par, con su signo
+L 0xA0E1 pinta_golpes  Los de este hoyo
+D 0xA12A 0xA18A x_marcador  Las doce filas del marcador
+D 0xA18A 0xA19D x_viento  Las casillas del viento y del COM
+B 0xA19D ===== APUNTAR Y MEDIR LA FUERZA =====
+L 0xA19D prepara_turno  Sin perder el paso en el que se estaba
+L 0xA1A9 ensena_el_hoyo  Numero, par y metros, 210 cuadros o hasta que se pulse
+L 0xA1D6 prepara_golpe  Pone la ayuda y la flecha
+L 0xA22A sale  Con acarreo
+L 0xA230 apunta  Izquierda y derecha giran, arriba y abajo cambian de palo, y el boton pasa a la fuerza. Acarreo si se sale
+L 0xA26A apunta_espera  Mira que se pulsa
+C 0xA290 GRAPH o el boton B: la tabla
+L 0xA298 apunta_gira  Izquierda o derecha
+L 0xA29D apunta_palo_menos  El anterior que lleve
+C 0xA2C2 desde el primero, al ultimo
+C 0xA2C6 en el tee?
+L 0xA2DD apunta_palo_mas  El siguiente que lleve
+L 0xA330 apunta_palo_ya  Se apunta y se pinta
+L 0xA344 apunta_repite  Un rato antes de seguir, si se mantiene
+L 0xA358 lleva_ese_palo  Z si no lo lleva
+L 0xA35E apunta_boton  A medir la fuerza
+C 0xA361 el hueco de despues del putter: mirar el campo
+L 0xA374 mide_fuerza  La barra sube y baja 48 puntos hasta que se pulsa
+L 0xA3A5 mide_sube  Un punto mas
+L 0xA3D5 mide_baja  Un punto menos
+L 0xA3FF mide_efecto  La fuerza ya esta: ahora, donde se golpea la bola
+L 0xA439 trozo_de_barra  Siete rayitas, una debajo de otra
+L 0xA45B espera_de_barra  Mas corta cuanto mas alto es el nivel
+D 0xA477 0xA47E t_barra_llena  Los siete colores de la barra
+D 0xA47E 0xA485 t_barra_vacia  Y los de cuando esta vacia
+D 0xA485 0xA488 t_ritmo_barra  Lo que tarda cada punto en AVERAGE, EXPERT y PRO: a mas nivel, el doble de deprisa
+L 0xA488 repinta_barra  La barra, llena hasta donde estaba
+L 0xA4B9 pinta_la_ayuda  La bola en grande, la barra y el palo
+L 0xA4D3 pinta_la_barra_y_el_palo  POWER, CURVE, CLUB y LIE
+L 0xA4E9 pinta_palo  La madera, el hierro, el wedge o el putter, y su numero
+L 0xA502 pinta_palo_ya  Cuatro casillas y dos letras
+L 0xA53C pinta_el_suelo  El dibujo de donde esta la bola
+L 0xA555 cuatro_casillas  De una tabla, la A
+L 0xA55E cuatro_casillas_ya  Dos arriba y dos abajo
+L 0xA57C c_filas_de_ocho  C filas de ocho casillas
+L 0xA594 pinta_ficha_del_hoyo  HOLE, los metros y el par
+C 0xA5F4 en match play, si con este se acaba, DORMY HOLE
+D 0xA626 0xA633 x_dormy  DORMY HOLE
+D 0xA633 0xA6C3 t_metros_y_par  Por hoyo: tres cifras de metros y el par. 18 de EAST y 18 de WEST
+D 0xA6C3 0xA70B x_bola_grande  La bola en la que se marca el efecto
+D 0xA70B 0xA713 x_club  La linea del palo
+D 0xA713 0xA727 x_dibujos_palo  La madera, el hierro, el wedge, el putter y el ojo de mirar el campo
+D 0xA727 0xA74D x_nombres_palo  Las dos letras de cada palo
+D 0xA74D 0xA771 x_dibujos_suelo  El suelo: tee, rough, bunker...
+D 0xA771 0xA7C1 x_ficha  La ficha del hoyo
+L 0xA7C1 marco_del_marcador  Borra el marcador y pinta los bordes
+L 0xA7E2 b_casillas_abajo  B veces la misma, hacia abajo
+L 0xA7E9 borra_marcador  64 x 256 puntos, azules
+L 0xA7FC gira  Un paso de los 256 del circulo
+L 0xA806 pinta_flecha  A 16 puntos de la bola
+L 0xA85E apunta_al_agujero  El rumbo hasta el
+C 0xA8B6 el rumbo que va de la bola a la bandera
+L 0xA8BF elige_efecto  Una marca que va y viene por la bola: arriba o abajo cambian el efecto hacia atras; a los lados, la curva
+L 0xA8CD elige_efecto_empieza  La marca, en el centro
+C 0xA8D3 empieza en el centro
+L 0xA908 elige_efecto_cuadro  Un paso de la marca
+L 0xA966 elige_efecto_mueve  Va y viene
+C 0xA969 en PRO va el doble de deprisa
+L 0xA9CA elige_efecto_ya  Donde se haya parado
+L 0xA9CD corre_antes_de_golpear  Si se tira hacia arriba, ensena la mitad de arriba
+L 0xAA0E tuerce_efecto  Izquierda y derecha
+L 0xAA2A sin_uso_corrido  No la llama nadie
+L 0xAA31 corrido_maximo  96 lineas en los hoyos altos y ninguna en los otros
+L 0xAA3B bolas_al_tee  Las dos
+B 0xAA8B ===== EL GOLPE: LA FISICA =====
+L 0xAA8B golpe  La bola, cuadro a cuadro, hasta que se para. Con D68D a 1 no pinta ni espera: es el ordenador probando
+L 0xAA8F golpe_cuadro  Un cuadro de la bola
+C 0xAAA3 si no es de prueba, se pinta
+L 0xAAA0 golpe_pinta  El que juega es el de siempre
+C 0xAAC6 el resultado de la prueba
+C 0xAAF1 y todo como estaba
+L 0xAB08 golpe_acabado  Que se ha encontrado, y a quien le toca
+L 0xAB4C golpe_castigo  Agua o fuera de limites
+C 0xAB57 en el agua vuelve al ultimo sitio bueno
+C 0xAB64 fuera de limites, a donde se golpeo
+L 0xAB79 golpe_guarda  La bola del que ha golpeado
+L 0xABBF golpe_corre  Si la bola se ha ido de lo que se ve, el campo la sigue
+L 0xAC0E golpe_corre_abajo  O hacia abajo
+L 0xAC23 golpe_corre_ya  Tantas filas
+C 0xAC25 el AF de dentro de este cp es un `xor a`: 0xAC21 salta ahi para correr al reves
+L 0xAC2A juegan_dos  NZ si juegan dos
+L 0xAC35 a_quien_le_toca  Si ninguno ha acabado, al que esta mas lejos del agujero
+L 0xAC7D a_quien_ya  Se trae su bola
+L 0xAC87 distancia_al_agujero  La de uno de los dos
+L 0xACB7 distancia_larga  La raiz de 16 bits, buscada por mitades
+L 0xACE9 raiz_larga  Cuando no cabe en 16 bits
+L 0xACF3 raiz_larga_mitad  Parte la distancia que queda
+L 0xAD26 compara_17_bits  El que sobra y los 16
+L 0xAD31 cuadrado_largo  De un numero de 9 bits
+L 0xAD45 bola_paso  Prepara el golpe la primera vez y luego da un paso por cuadro
+C 0xAD8E el putter, el 17
+C 0xADA6 la fuerza que quita el suelo
+C 0xADAE desde la arena, y en los niveles altos, quita mas
+C 0xADBF la potencia mas 8, por lo que quita el suelo
+C 0xADC8 y por la fuerza del palo
+L 0xADDB con_cuatro_teclas  Con STOP, BS, SELECT y RETURN pulsadas a la vez, el palo pega 11 mas
+C 0xADDF la fila 7
+C 0xADE2 cero solo con los bits 4 a 7 pulsados y los otros no
+D 0xADEE 0xADFE t_fuerza_suelo  Lo que queda del golpe segun el suelo y el dia
+L 0xADFE bola_paso_efecto  Lo que se ha elegido en la bola grande
+C 0xAE02 el putter no lleva efecto
+L 0xAE0F bola_efecto  La marca, en una parte de lado y otra hacia atras
+L 0xAE4A bola_efecto_arena  Desde el rough y el bunker no hay efecto hacia atras
+L 0xAE4E bola_efecto_fuerza  Con efecto hacia delante pega menos
+L 0xAE5F bola_sube  El angulo del palo reparte la fuerza entre adelante y arriba
+C 0xAE83 lo tumbado que esta el palo
+L 0xAED0 bola_reparte  La fuerza de adelante, en X y en Y segun el rumbo
+L 0xAF05 bola_avanza  Suma las tres velocidades al sitio
+L 0xAF6A bola_bota  Toca el suelo
+L 0xAF7A bola_bota_entre_4  Lo parte en cuatro
+L 0xAFB1 bola_bota_ya  Sigue en el aire o ya rueda
+L 0xAFB7 bola_rueda  En el suelo
+C 0xAFBC en el green tira la cuesta
+L 0xAFD2 bola_rueda_con_la_cuesta  La fuerza de la cuesta
+L 0xB039 bola_rueda_fuera  En el hoyo entero
+C 0xB03F contra un arbol
+D 0xB062 0xB06A t_ruedan  Que rutina la frena: calle y rough, bunker o green
+D 0xB06A 0xB07E t_roces  Lo que frena el suelo y con cuanta velocidad se da por parada, segun el dia
+L 0xB07E rueda_en_la_hierba  Poco roce
+L 0xB091 rueda_en_la_arena  Mas roce
+L 0xB0A4 rueda_en_el_agua  El que falta: se queda sin efecto
+L 0xB0B3 gasta_el_efecto  B pasos menos de efecto hacia atras
+L 0xB0C7 se_para  Si va mas despacio que C, se acabo
+L 0xB101 se_para_ya  Las dos velocidades a cero
+L 0xB10D mira_el_agujero  A menos de tres puntos, puede entrar
+C 0xB11E segun el nivel, hasta cuanta velocidad entra
+C 0xB12B entra
+C 0xB12E demasiado deprisa: pasa por encima
+C 0xB130 da en el borde y sale torcida
+D 0xB177 0xB17D t_borde_agujero  Por nivel: con que velocidad entra y con cual da en el borde. En EXPERT y PRO cuesta mas
+L 0xB17D bola_dentro  Ha entrado
+C 0xB185 el ruido de entrar
+L 0xB1A7 mira_el_agujero_cerca  Pasa rozando: el uyyy
+C 0xB1B7 solo en el green
+L 0xB1CF velocidad_en_el_green  En puntos de la vista de cerca
+L 0xB1E6 distancia_en_el_green  Lo que falta hasta el agujero
+L 0xB200 frena  Le quita a cada velocidad una parte
+L 0xB234 parte_de  HL por A entre 65536, con signo
+L 0xB249 cambia_el_signo  De tres bytes
+L 0xB258 por_16_y_8  16 bits por 8
+L 0xB285 sin_uso_por  No la llama nadie
+L 0xB2A2 tira_del_efecto  Al rodar, el efecto hacia atras y el de lado empujan
+L 0xB2EE vuela  En el aire: se frena, la lleva el viento y la curva el efecto
+C 0xB326 el viento empuja mas cuanto mas alta va
+L 0xB381 entre_2_si_no_es_menos_1  Sin quedarse atascado en -1
+L 0xB395 vuela_efecto  El efecto hacia atras la sostiene
+L 0xB445 donde_esta  Mira si se ha salido y que hay debajo
+C 0xB44A por la derecha
+L 0xB460 se_ha_ido  Fuera
+L 0xB46C mira_el_suelo  Un arbol, el agua, la arena o el green
+C 0xB484 un arbol
+C 0xB499 rebota hacia un lado cualquiera, menos recto o al reves
+L 0xB4B8 rebota_ya  En esa direccion
+C 0xB4C1 el golpe en las ramas
+L 0xB4C8 mira_el_agua_y_la_arena  Lo que habia y lo que hay
+C 0xB4CE en la arena se queda clavada
+L 0xB4E6 quieta  Las tres velocidades a cero
+L 0xB4F1 sale_de_la_arena  Venia de la arena
+C 0xB503 con un wedge y poca fuerza no sale
+L 0xB516 no_sale_de_la_arena  Rueda hacia abajo
+L 0xB542 mira_el_green  Al entrar o salir, cambia de vista
+L 0xB566 al_agua  Y se queda
+C 0xB578 el chapuzon
+L 0xB57B y_se_para  Se acabo el golpe
+L 0xB58A sin_uso_suma_4  No la llama nadie: mira si la altura es 0
+L 0xB595 entre_2_y_a_0  Hasta quedarse en nada
+L 0xB5AF guarda_sitio_del_golpe  Por si se va fuera
+L 0xB5BB guarda_sitio_bueno  Por si cae al agua
+L 0xB5CD vuelve_al_sitio_bueno  El ultimo en seco
+L 0xB5E0 vuelve_al_sitio_del_golpe  Desde donde se golpeo
+L 0xB5EB vuelve_en_el_suelo  Sin altura
+L 0xB5FE pinta_la_bola  Donde toque, mas grande cuanto mas alta
+C 0xB656 diez puntos de altura
+C 0xB65B veinte
+C 0xB664 y treinta
+L 0xB66B velocidad  La raiz de la suma de los cuadrados
+L 0xB680 rumbo_de_la_bola  El de sus dos velocidades
+L 0xB6B3 b_veces_x2  A y HL, B veces por 2
+L 0xB6BB cuantos_ceros_delante  Cuanto se puede subir sin perder nada
+L 0xB6D3 sitio_en_el_green  C y L: la bola en la vista de cerca, que es ocho veces mas grande
+L 0xB6F3 guarda_la_bola_del_1  Once bytes
+L 0xB6F8 guarda_la_bola_del_2  Once bytes
+L 0xB704 trae_la_bola_del_1  Once bytes
+L 0xB709 trae_la_bola_del_2  Once bytes
+L 0xB715 lee_de_tabla  A = (HL + A)
+L 0xB71D que_hay_debajo  Y guarda lo de antes
+L 0xB739 terreno  Pregunta al banco 7
+C 0xB758 en el green, con sus propias casillas
+L 0xB772 terreno_donde  El sitio y la altura
+L 0xB780 choca_con_un_arbol  Al pasar por la copa, casi se para
+C 0xB78E la primera vez
+C 0xB7A9 casi parada
+L 0xB7BB sale_del_arbol  Y al salir recupera lo que llevaba
+L 0xB7D0 por_con_signo  16 bits por 8, con signo
+L 0xB7F5 sin_uso_suma_2
+L 0xB7F9 suma_3  (DE) = (DE) + (HL), tres bytes
+L 0xB7FD suma_4  Lo mismo, cuatro
+L 0xB7FF suma_b  B bytes, con acarreo
+L 0xB808 sin_uso_resta_2
+L 0xB80C resta_3  (DE) = (DE) - (HL), tres bytes
+L 0xB810 resta_4  Lo mismo, cuatro
+L 0xB812 resta_b  B bytes, con acarreo
+L 0xB81B sin_uso_niega_3
+L 0xB81F niega_4  Cambia el signo de cuatro bytes
+L 0xB821 niega_b  0 menos lo que haya
+L 0xB837 sin_uso_a_en_la_cuenta
+L 0xB83F cuenta_a_cero  Cuatro bytes
+D 0xB849 0xB84D n_peso  Lo que cae la bola en cada cuadro
+D 0xB84D 0xB851 t_sale_de_la_arena  La potencia que hace falta para salir de la arena con el 8I, el 9I, el PW y el SW
+D 0xB851 0xB863 t_angulos  Lo tumbado que esta cada palo
+D 0xB863 0xB875 t_fuerzas  Lo fuerte que pega cada palo
+B 0xB875 ===== CUENTAS =====
+L 0xB875 en_positivo  L y E
+L 0xB87D en_positivo_e  Solo E
+L 0xB884 cuadrados  HL y DE = los cuadrados de L y de E
+L 0xB892 raiz  A = la raiz de DE, buscada por mitades en la tabla de cuadrados
+L 0xB896 raiz_mitad  La mitad de lo que falta
+C 0xB897 el 80 de este cp es un `add a,b`: 0xB8B1 salta ahi para subir
+L 0xB8AD raiz_sube  Se ha quedado corta
+L 0xB8B5 rumbo  De L y E: 256 pasos por vuelta
+L 0xB8C7 rumbo_divide  La tangente: el menor entre el mayor
+L 0xB8CC rumbo_divide_bit  Ocho bits
+L 0xB8E2 rumbo_cuadrante  Segun los dos signos
+L 0xB8EE rumbo_resta  Angulo hacia atras
+L 0xB8F2 rumbo_suma  Angulo hacia delante
+L 0xB8F6 rumbo_iguales  45 grados
+L 0xB8FD rumbo_recto  90 grados
+L 0xB900 distancia  La raiz de la suma de los cuadrados, hasta 127
+L 0xB90F por  HL = A x E
+L 0xB914 por_signo  Lo mismo, con signo
+L 0xB91A por_ordena  El menor, abajo
+L 0xB926 por_salta_ceros  Los de delante no suman
+L 0xB92E por_suma  Dobla y suma
+L 0xB933 por_bit  El siguiente
+L 0xB935 por_pone_el_signo  Si tocaba
+L 0xB942 por_el_seno  A por lo que haya salido de la tabla del seno
+L 0xB948 sin_uso_por_16  No la llama nadie: HL x DE
+L 0xB959 sin_uso_entre_16  No la llama nadie: HL entre DE
+L 0xB972 sin_uso_fin  Aqui acaba la de antes
+D 0xB973 0xB987 sin_uso_entre  Otra division, sin que nadie llegue a ella
+L 0xB987 coseno  El seno, un cuarto de vuelta antes
+L 0xB989 seno  DE, con signo
+L 0xB993 monta_tablas  Los cuadrados, los arcotangentes y el seno
+L 0xB9AC monta_arcotangente  Cada angulo, las veces que toque
+L 0xB9C1 monta_seno  Un cuarto de vuelta y su espejo
+D 0xB9D1 0xB9F2 t_arcotangente  Cuantas veces seguidas sale cada angulo
+D 0xB9F2 0xBA32 t_seno  Un cuarto de vuelta
+D 0xBA32 0xC000 relleno_b00  Sin usar: todo FF
+C 0xAF33 en el suelo rueda
+C 0xAF36 en el aire, el peso
+C 0xAF3C cae un poco mas deprisa cada cuadro
+C 0xAF43 aun no ha tocado el suelo
+C 0xAF5A en la arena se clava, con su ruido
+C 0xAF60 el ruido del bote
+C 0xAF62 fuera del agua y de la arena, bota
+C 0xAF64 el chapuzon
+C 0xAF66 y ahi se queda
+C 0xAF75 al botar, la velocidad cambia de signo
+C 0xAF78 y se queda en la cuarta parte
+C 0xAFA7 ya no bota
+C 0xAFAA al rodar, el efecto se nota cuatro veces mas
+C 0x8924 el sonido del hoyo en uno
+C 0x8933 un golpe?
+C 0x8939 los pares de EAST
+C 0x8942 los de WEST
+C 0x894D cuatro bytes por hoyo
+C 0x8952 el sonido del birdie
+C 0x8956 PAR
+C 0x8962 dos por encima
+C 0x8967 tres
+C 0x896F BIRDIE
+C 0x8971 uno por debajo
+C 0x8975 el sonido del eagle
+C 0x89A3 FAIRWAY
+C 0x89A9 rough?
+C 0x89AE arena?
+C 0x89B3 agua?
+C 0x89E7 R#23
+C 0x89F9 azul
+C 0x8A02 la raya del borde
+C 0x8A2F mas de lo que toca: otra vez
+C 0x8A48 de 0 a 3
+C 0x8A4C de 0 a 7
+C 0x8A51 sin cuesta no vale
+C 0x8A66 tres segundos
+C 0x8A72 el rumbo, en los cuatro bits altos
+C 0x8A78 y la fuerza, en los bajos
+C 0x8AA3 se queda con el rumbo
+C 0x8AAB no ha cambiado?
+C 0x8ACB caben dos cifras?
+C 0x8AD1 99
+C 0x8AE1 la casilla del 0
+C 0x8B1C una linea mas abajo
+C 0x8C04 el final
+C 0x8C08 otra linea
+C 0x8C0C un blanco
+C 0x8C5B el corte, 30 lineas por debajo
+C 0x8C9E el fondo de la del 2 se guarda aqui
+C 0x8CB4 el dibujo de la bola del 1
+C 0x8CB6 y donde se guarda lo que tapa
+C 0x8CC0 el de la bola del 2
+C 0x8D19 sin segundo jugador no hay nada que quitar
+C 0x8D8F su fondo, en la columna 24
+C 0x8D9C el dibujo de la mira
+C 0x8DC6 su fondo, en la 32
+C 0x8DD3 el dibujo de la flecha
+C 0x8E0A la marca roja
+C 0x8E3B el campo empieza en la columna 80
+C 0x8E48 el agujero
+C 0x8E56 la bandera va ocho puntos por encima
+C 0x8E64 menos lo que ha corrido
+C 0x8E84 el palo, debajo de la tela
+C 0x8E8D 44 lineas no se ven
+C 0x8E94 212 lineas mas abajo
+C 0x8EA6 no se ve
+C 0x8EC8 la barra empieza en la columna 16
+C 0x8ECC y en la fila 0x68
+C 0x8EE4 PSET
+C 0x8EE7 48 puntos
+C 0x8EEE siete puntos llenos
+C 0x8F20 y siete vacios
+C 0x8FD4 se sale
+C 0x9024 27 filas
+C 0x902C 21 bytes por fila
+C 0x903E tantas veces el que sigue?
+C 0x9042 menos de AF: el byte, tal cual
+C 0x904A tal cual el que sigue
+C 0x906C cuantos ceros
+C 0x908F fin de la fila?
+C 0x90DA ya van ocho trozos?
+C 0x90E3 se acabo la hoja
+C 0x90EA 128 bytes por fila
+C 0x90F4 salta de media en media linea
+C 0x9106 la otra mitad
+C 0x91BF los botones
+C 0x91C9 GRAPH: como el boton B
+C 0x91EF 0 el teclado, 1 y 2 los mandos
+C 0x91F1 un boton o una direccion?
+C 0x9210 el bit 4
+C 0x9227 se acabo el tiempo
+C 0x923F y se deja puesto el S#0, que es el que mira la BIOS
+C 0x9282 el valor
+C 0x9284 y el registro
+C 0x92AB desde el R#36
+C 0x935E HMMV: rellenar deprisa
+C 0x939C desde el R#32
+C 0x93D2 el bit que quita los sprites
+C 0x940F desde el R#36
+C 0x9419 R#17 en el 44, sin que avance
+C 0x942C el puerto por el que van los datos
+C 0x9434 pide otro byte y sigue ocupado?
+C 0x9441 ha acabado?
+C 0x944C otra vez el S#0
+C 0x94D8 siete trozos mas
+C 0x94F6 ocho lineas
+C 0x9548 en casillas
+C 0x9554 32 filas, y vuelta a empezar
+C 0x9578 la columna
+C 0x957F el campo y las pantallas, desde la 0x100
+C 0x9588 la golfista, desde la 0x140
+C 0x958F el marcador, desde la 0x178
+C 0x9596 las letras, desde la 0x1B8
+C 0x959A la fila de la hoja
+C 0x95A3 8 puntos de ancho y 8 de alto
+C 0x95E0 siempre de la hoja de las letras
+C 0x9605 a menos de ocho del final de la pagina?
+C 0x961E lo que cabe
+C 0x9634 y lo que falta, por arriba
+C 0x9657 donde se guardan los fondos
+C 0x9660 cae en el borde?
+C 0x96C4 cae en el borde?
+C 0x974F uno menos
+C 0x97AB el estado
+C 0x97B7 R#15
+C 0x9809 la bola esta cerca del borde de arriba?
+C 0x9817 o del de abajo?
+C 0x981E entonces, en la linea 25
+C 0x9862 once bits
+C 0x988C 27 filas
+C 0x98B6 diez casillas
+C 0x98DD R#23
+C 0x990C los altos empiezan 96 lineas mas abajo
+C 0x991B 27 filas
+C 0x991D 21 casillas
+C 0x9928 desde la columna 10
+C 0x9950 se ha pulsado
+C 0x99AB cuatro veces dos lineas
+C 0x99C1 no hay mas campo
+C 0x99D0 una fila de 21
+C 0x99D7 26 filas mas abajo: la que asoma
+C 0x99DF 216 lineas
+C 0x99FB ya esta arriba del todo
+C 0x9A43 R#23
+C 0x9A58 el otro
+C 0x9B64 56 casillas
+C 0x9B67 ninguna puesta
+C 0x9B87 el wedge pequeno
+C 0x9B91 menos de 20?
+C 0x9BB4 el de la arena
+C 0x9BBD el del putter
+C 0x9BC6 el de las maderas
+C 0x9BD1 menos de 20?
+C 0x9BD8 sin efecto hacia atras
+C 0x9BDD mucho efecto
+C 0x9C30 dos bytes por dibujo
+C 0x9C34 fila 13, columna 1
+C 0x9C3A siete filas
+C 0x9C40 de ocho casillas
+C 0x9C58 da la vuelta a la pagina?
+C 0x9F80 el marco y los letreros
+C 0x9F86 doce filas
+C 0x9F97 GREEN
+C 0x9FA0 WIND
+C 0x9FCC el circulo
+C 0x9FEF la fuerza
+C 0xA001 sin fuerza no hay flecha
+C 0xA00E la segunda fila de dibujos
+C 0xA022 la mitad de la derecha
+C 0xA036 la de abajo
+C 0xA05B 1UP
+C 0xA06B por debajo del par?
+C 0xA06D el signo menos
+C 0xA09B 2UP
+C 0xA0A6 el 2UP
+C 0xA0E1 el boton rojo, al lado del que juega
+C 0xA111 la linea del 2
+C 0xA1BF GRAPH?
+C 0xA1C5 el boton?
+C 0xA1EE en el green, siempre el putter
+C 0xA22E se sale
+C 0xA282 a la derecha
+C 0xA296 a la tabla
+C 0xA2CB al putter
+C 0xA308 ya estaba en el ultimo?
+C 0xA30C el de mirar el campo
+C 0xA31A despues del putter?
+C 0xA346 256 y 128 vueltas
+C 0xA380 la barra empieza en la columna 16
+C 0xA39F 48 puntos
+C 0xA3A6 siete puntos llenos
+C 0xA3D0 llena
+C 0xA3D6 siete vacios
+C 0xA3FD sale
+C 0xA40F sale
+C 0xA439 siete lineas
+C 0xA442 da la vuelta a la pagina?
+C 0xA46B 255 vueltas
+C 0xA4AD llenos
+C 0xA4CE nueve filas
+C 0xA51E dos letras por palo
+C 0xA531 da la vuelta?
+C 0xA55C cuatro por dibujo
+C 0xA57C ocho por fila
+C 0xA5A2 diez filas
+C 0xA5AC del 10 en adelante, dos cifras
+C 0xA5B3 la segunda
+C 0xA5CE los metros
+C 0xA5DA cuatro bytes por hoyo
+C 0xA5E2 tres cifras
+C 0xA617 los hoyos que quedan
+C 0xA61B menos la ventaja
+C 0xA7C9 la raya de la derecha
+C 0xA7D3 y los bordes
+C 0xA7E9 azul
+C 0xA7EE 64 puntos de ancho
+C 0xA7FF a la derecha?
+C 0xA822 a 16 puntos
+C 0xA851 el campo empieza en la columna 80, y la flecha se centra
+C 0xA857 dos lineas mas arriba
+C 0xA8B9 desde la bola hacia el agujero
+C 0xA8C2 el putter no lleva efecto
+C 0xA8E5 en medio
+C 0xA8FC de una a cuatro vueltas
+C 0xA90E el centro de la bola grande
+C 0xA957 ha dado la vuelta por la izquierda?
+C 0xA95E y por la derecha?
+C 0xA96B PRO
+C 0xA983 ha llegado al borde?
+C 0xA98F pasa por el centro?
+C 0xA99F contando desde el centro
+C 0xA9A8 al otro lado
+C 0xA9DA hacia abajo no hace falta
+C 0xA9F4 en filas de ocho
+C 0xA9F6 tres filas de margen
+C 0xAA18 a la derecha
+C 0xAA1C a la izquierda
+C 0xAA38 96 lineas
+C 0xAA66 en medio del tee
+C 0xAA6B 216 lineas de campo
+C 0xAA74 o 312
+C 0xAAAE para que la siguiente se pinte seguro
+C 0xAB39 ha acabado el hoyo
+C 0xAB5B al agua?
+C 0xABBA en el green?
+C 0xABCB esta en el tee?
+C 0xABEE 184 lineas: por debajo de lo que se ve
+C 0xABF3 demasiado lejos
+C 0xAC2D dos jugadores
+C 0xAC3B los dos igual?
+C 0xAC47 en el mismo suelo?
+C 0xAC4A el que esta en el green espera
+C 0xAC78 cual esta mas lejos
+C 0xAC9E el centro del agujero
+C 0xACEB hasta 511
+C 0xAD26 el bit que sobra
+C 0xAD57 lejos del agujero, para empezar
+C 0xAD81 la marca, en el centro
+C 0xADA1 solo cuenta si llueve
+C 0xADBA a mas nivel, menos fuerza desde el rough
+C 0xAE04 el angulo de siempre
+C 0xAE12 contando desde el centro
+C 0xAE3A ya con el angulo del palo
+C 0xAE62 lo que se ha apartado del centro
+C 0xAE96 el angulo, desde la vertical
+C 0xAF80 cuatro bytes
+C 0xAF96 muy poca cosa ya?
+C 0xAFA0 el efecto tira hacia atras
+C 0xAFCA va despacio?
+C 0xAFD4 hacia donde cae el green
+C 0xB019 solo cuenta si llueve
+C 0xB055 solo cuenta si llueve
+C 0xB061 a la suya
+C 0xB085 un paso
+C 0xB098 cinco pasos
+C 0xB0E3 mas deprisa que eso: sigue
+C 0xB0F6 y a lo alto tambien
+C 0xB0F8 tres bytes
+C 0xB115 a menos de tres puntos?
+C 0xB121 el nivel
+C 0xB12A despacio: entra
+C 0xB145 el centro del agujero
+C 0xB166 sale por la mitad de los dos rumbos
+C 0xB172 el ruido del borde
+C 0xB1A2 este ha acabado
+C 0xB1A7 a menos de 16 puntos?
+C 0xB1BB estaba en el green?
+C 0xB1C2 ya ha sonado
+C 0xB1C5 se esta alejando?
+C 0xB1CA el del borde
+C 0xB1FA hasta 127
+C 0xB260 ocho bits
+C 0xB323 a 17 puntos de alto, como mucho
+C 0xB32E la fuerza del viento
+C 0xB337 y hacia donde sopla
+C 0xB381 -1 entre 2 es -1: mejor 0
+C 0xB448 el ancho del campo
+C 0xB45C se ha pasado por abajo?
+C 0xB482 un arbol
+C 0xB490 lo apunta para el ordenador
+C 0xB4A8 hasta 0x30, vale
+C 0xB4AC de 0x30 a 0x4F, otra vez
+C 0xB4C3 el ruido de las hojas
+C 0xB4E1 el de la arena
+C 0xB4E6 diez bytes: las tres
+C 0xB4F2 venia de la arena?
+C 0xB4F9 a menos de 4 de altura?
+C 0xB506 del 8I en adelante
+C 0xB513 con bastante fuerza?
+C 0xB52B cuesta abajo, hacia donde venia
+C 0xB53F lo apunta para el ordenador
+C 0xB55B ha salido al rough?
+C 0xB56F ya estaba en el agua
+C 0xB5B5 siete bytes
+C 0xB626 el campo empieza en la columna 80
+C 0xB63F menos lo que ha corrido
+C 0xB64F y menos la altura
+C 0xB6BD 24 bits
+C 0xB6FE once bytes
+C 0xB70F once bytes
+C 0xB729 dentro
+C 0xB751 el tee se juega como la calle
+C 0xB75F fuera del green, por si hay un arbol
+C 0xB78A ya se la habia frenado
+C 0xB79E las dos velocidades
+C 0xB884 en 0xD700
+C 0xB893 la mitad de 256
+C 0xB89D el cuadrado, contra lo que se busca
+C 0xB8BA el cuadrante, en dos bits
+C 0xB8D1 cabe?
+C 0xB8D9 en 0xDA00
+C 0xB8DE por el otro lado
+C 0xB8F9 45 grados
+C 0xB8FD 90 grados
+C 0xB90C no pasa de ahi
+C 0xB924 ocho bits
+C 0xB987 un cuarto de vuelta
+C 0xB98A en 0xD900
+C 0xB9B3 33 angulos
+C 0xB9CB la otra media vuelta
+L 0x8108 arranca_8108
+L 0x81BB turno_81BB
+L 0x81DD turno_81DD
+L 0x81E0 turno_81E0
+L 0x82DC pasa_el_turno_82DC
+L 0x8306 sigue_por_hoyos_8306
+L 0x833F hoyo_ganado_833F
+L 0x8354 hoyo_ganado_8354
+L 0x8368 hoyo_del_2_8368
+L 0x837E hoyo_del_2_837E
+L 0x838E hoyos_que_quedan_838E
+L 0x83B8 hoyo_acabado_83B8
+L 0x83E0 hoyo_acabado_1_83E0
+L 0x83FF hoyo_acabado_2_83FF
+L 0x8405 hoyo_siguiente_8405
+L 0x843C hoyo_siguiente_843C
+L 0x8486 desempate_8486
+L 0x84C4 dia_acabado_84C4
+L 0x853C dia_acabado_corte_853C
+L 0x8597 otro_dia_8597
+L 0x85BD felicita_85BD
+L 0x8626 demostracion_8626
+L 0x8638 demostracion_8638
+L 0x8664 demostracion_8664
+L 0x8671 demostracion_8671
+L 0x86CC prepara_dia_86CC
+L 0x86E1 prepara_dia_86E1
+L 0x86E3 prepara_dia_86E3
+L 0x86FF prepara_dia_86FF
+L 0x8744 carga_hoyo_8744
+L 0x87AF carga_hoyo_87AF
+L 0x87C9 carga_hoyo_87C9
+L 0x8932 mensaje_del_golpe_8932
+L 0x8945 mensaje_del_golpe_8945
+L 0x896D mensaje_del_golpe_896D
+L 0x898E mensaje_en_el_green_898E
+L 0x89DA un_golpe_mas_89DA
+L 0x8A15 columna_de_casillas_8A15
+L 0x8A2A viento_del_hoyo_8A2A
+L 0x8A4C cuesta_del_green_8A4C
+L 0x8A4E cuesta_del_green_8A4E
+L 0x8A85 cambia_el_viento_8A85
+L 0x8A92 cambia_el_viento_8A92
+L 0x8A9C cambia_el_viento_8A9C
+L 0x8AA9 cambia_el_viento_8AA9
+L 0x8AB4 cambia_el_viento_8AB4
+L 0x8AD5 pon_dos_cifras_8AD5
+L 0x8AD7 pon_dos_cifras_8AD7
+L 0x8ADE pon_dos_cifras_8ADE
+L 0x8AEA pon_dos_cifras_8AEA
+L 0x8B19 letrero_del_golpe_8B19
+L 0x8C16 letrero_letra_8C16
+L 0x8C1A letrero_letra_8C1A
+L 0x8C20 letrero_letra_8C20
+L 0x8C56 pon_bola_8C56
+L 0x8C9B pon_bola_8C9B
+L 0x8CA1 pon_bola_8CA1
+L 0x8CBD pon_bola_8CBD
+L 0x8CC7 pon_bola_8CC7
+L 0x8CDC pon_bola_8CDC
+L 0x8CE0 pon_bola_8CE0
+L 0x8CE4 pon_bola_8CE4
+L 0x8CF5 pon_bola_8CF5
+L 0x8D10 quita_bola_8D10
+L 0x8D1C quita_bola_8D1C
+L 0x8E9B se_ve_la_linea_8E9B
+L 0x8EA5 se_ve_la_linea_8EA5
+L 0x8EA8 se_ve_la_linea_8EA8
+L 0x8EE2 barra_del_ordenador_8EE2
+L 0x8EE7 barra_del_ordenador_8EE7
+L 0x8F05 barra_sube_8F05
+L 0x8F37 barra_baja_8F37
+L 0x8F6E ensena_resultados_8F6E
+L 0x8FAA resultados_torneo_8FAA
+L 0x8FBC resultados_torneo_8FBC
+L 0x8FFC despliega_hoyo_8FFC
+L 0x904A despliega_otro_904A
+L 0x905E despliega_repite_905E
+L 0x906F despliega_ceros_906F
+L 0x907C despliega_ceros_907C
+L 0x907D despliega_ceros_907D
+L 0x907E despliega_ceros_907E
+L 0x909D pon_en_xor_909D
+L 0x90E5 trozo_de_hoja_90E5
+L 0x911F borra_fila_de_antes_911F
+L 0x91E8 mando_91E8
+L 0x91FB mando_lee_91FB
+L 0x9214 espera_a_soltar_9214
+L 0x9237 vdp_listo_9237
+L 0x9258 vdp_orden_di_9258
+L 0x9306 sin_uso_linea_9306
+L 0x9324 sin_uso_linea_mide_9324
+L 0x932D sin_uso_linea_mide_932D
+L 0x9432 sube_bucle_9432
+L 0x956F con_scroll_y_956F
+L 0x9599 casilla_9599
+L 0x9756 cada_cuadro_9756
+L 0x97DB espera_cuadro_97DB
+L 0x97E8 espera_linea_97E8
+L 0x9809 pon_linea_de_corte_9809
+L 0x9817 pon_linea_de_corte_9817
+L 0x981B pon_linea_de_corte_981B
+L 0x9823 pon_linea_de_corte_9823
+L 0x9867 azar_9867
+L 0x98B8 columna_del_marcador_98B8
+L 0x991F pinta_filas_991F
+L 0x994B corre_hasta_arriba_994B
+L 0x9967 corre_carga_el_siguiente_9967
+L 0x9981 corre_27_filas_9981
+L 0x99A5 corre_ocho_99A5
+L 0x99AA corre_ocho_99AA
+L 0x99AD corre_ocho_99AD
+L 0x99BD corre_ocho_99BD
+L 0x9A33 corre_dos_9A33
+L 0x9A3F corre_dos_9A3F
+L 0x9A64 mira_el_campo_9A64
+L 0x9A7D mira_el_campo_9A7D
+L 0x9A8C mira_el_campo_9A8C
+L 0x9B31 corre_varias_9B31
+L 0x9B38 corre_varias_9B38
+L 0x9B45 corre_varias_9B45
+L 0x9BCE anima_otra_9BCE
+L 0x9BE2 anima_otra_9BE2
+L 0x9C40 pinta_golfista_9C40
+L 0x9C42 pinta_golfista_9C42
+L 0x9C4E pinta_golfista_9C4E
+L 0x9C5E pinta_golfista_9C5E
+L 0x9FA3 pinta_viento_9FA3
+L 0x9FC2 pinta_viento_9FC2
+L 0x9FDB pinta_viento_flecha_9FDB
+L 0x9FED pinta_viento_flecha_9FED
+L 0xA010 pinta_viento_flecha_A010
+L 0xA079 pinta_puntos_A079
+L 0xA07D pinta_puntos_A07D
+L 0xA08A pinta_puntos_A08A
+L 0xA09B pinta_puntos_A09B
+L 0xA0C6 pinta_puntos_A0C6
+L 0xA0CA pinta_puntos_A0CA
+L 0xA0D7 pinta_puntos_A0D7
+L 0xA0DC pinta_puntos_A0DC
+L 0xA0EB pinta_golpes_A0EB
+L 0xA111 pinta_golpes_A111
+L 0xA1B4 ensena_el_hoyo_A1B4
+L 0xA1C5 ensena_el_hoyo_A1C5
+L 0xA1C9 ensena_el_hoyo_A1C9
+L 0xA1E2 prepara_golpe_A1E2
+L 0xA1EA prepara_golpe_A1EA
+L 0xA1FC prepara_golpe_A1FC
+L 0xA1FD prepara_golpe_A1FD
+L 0xA224 prepara_golpe_A224
+L 0xA245 apunta_A245
+L 0xA24C apunta_A24C
+L 0xA2AF apunta_palo_menos_A2AF
+L 0xA2BB apunta_palo_menos_A2BB
+L 0xA2C2 apunta_palo_menos_A2C2
+L 0xA2EF apunta_palo_mas_A2EF
+L 0xA313 apunta_palo_mas_A313
+L 0xA31A apunta_palo_mas_A31A
+L 0xA31E apunta_palo_mas_A31E
+L 0xA32A apunta_palo_mas_A32A
+L 0xA33A apunta_palo_ya_A33A
+L 0xA350 apunta_repite_A350
+L 0xA39A mide_fuerza_A39A
+L 0xA39F mide_fuerza_A39F
+L 0xA3C8 mide_sube_A3C8
+L 0xA3F7 mide_baja_A3F7
+L 0xA41C mide_efecto_A41C
+L 0xA424 mide_efecto_A424
+L 0xA42B mide_efecto_A42B
+L 0xA43B trozo_de_barra_A43B
+L 0xA44E trozo_de_barra_A44E
+L 0xA46B espera_de_barra_A46B
+L 0xA46D espera_de_barra_A46D
+L 0xA4A2 repinta_barra_A4A2
+L 0xA4AC repinta_barra_A4AC
+L 0xA537 pinta_palo_ya_A537
+L 0xA54B pinta_el_suelo_A54B
+L 0xA571 cuatro_casillas_ya_A571
+L 0xA57E c_filas_de_ocho_A57E
+L 0xA590 c_filas_de_ocho_A590
+L 0xA5B8 pinta_ficha_del_hoyo_A5B8
+L 0xA5DA pinta_ficha_del_hoyo_A5DA
+L 0xA5E4 pinta_ficha_del_hoyo_A5E4
+L 0xA614 pinta_ficha_del_hoyo_A614
+L 0xA818 pinta_flecha_A818
+L 0xA81B pinta_flecha_A81B
+L 0xA840 pinta_flecha_A840
+L 0xA84B pinta_flecha_A84B
+L 0xA869 apunta_al_agujero_A869
+L 0xA86C apunta_al_agujero_A86C
+L 0xA890 apunta_al_agujero_A890
+L 0xA8B6 apunta_al_agujero_A8B6
+L 0xA902 elige_efecto_empieza_A902
+L 0xA929 elige_efecto_cuadro_A929
+L 0xA94C elige_efecto_cuadro_A94C
+L 0xA957 elige_efecto_cuadro_A957
+L 0xA95E elige_efecto_cuadro_A95E
+L 0xA963 elige_efecto_cuadro_A963
+L 0xA970 elige_efecto_mueve_A970
+L 0xA982 elige_efecto_mueve_A982
+L 0xA98E elige_efecto_mueve_A98E
+L 0xA99F elige_efecto_mueve_A99F
+L 0xA9AA elige_efecto_mueve_A9AA
+L 0xAA05 corre_antes_de_golpear_AA05
+L 0xAA23 tuerce_efecto_AA23
+L 0xAA77 bolas_al_tee_AA77
+L 0xAA9D golpe_cuadro_AA9D
+L 0xAACB golpe_pinta_AACB
+L 0xAAD1 golpe_pinta_AAD1
+L 0xAB12 golpe_acabado_AB12
+L 0xAB30 golpe_acabado_AB30
+L 0xAB33 golpe_acabado_AB33
+L 0xAB46 golpe_acabado_AB46
+L 0xAB64 golpe_castigo_AB64
+L 0xAB67 golpe_castigo_AB67
+L 0xAB75 golpe_castigo_AB75
+L 0xAB85 golpe_guarda_AB85
+L 0xAB88 golpe_guarda_AB88
+L 0xABA2 golpe_guarda_ABA2
+L 0xABA6 golpe_guarda_ABA6
+L 0xABD9 golpe_corre_ABD9
+L 0xAC06 golpe_corre_AC06
+L 0xAC1B golpe_corre_abajo_AC1B
+L 0xAC58 a_quien_le_toca_AC58
+L 0xAC64 a_quien_le_toca_AC64
+L 0xAC6B a_quien_le_toca_AC6B
+L 0xAC8F distancia_al_agujero_AC8F
+L 0xAC92 distancia_al_agujero_AC92
+L 0xACA9 distancia_al_agujero_ACA9
+L 0xACBD distancia_larga_ACBD
+L 0xACCC distancia_larga_ACCC
+L 0xAD03 raiz_larga_mitad_AD03
+L 0xAD1C raiz_larga_mitad_AD1C
+L 0xAD22 raiz_larga_mitad_AD22
+L 0xAD2B compara_17_bits_AD2B
+L 0xAD8B bola_paso_AD8B
+L 0xAD95 bola_paso_AD95
+L 0xADBC bola_paso_ADBC
+L 0xADEA con_cuatro_teclas_ADEA
+L 0xAE1D bola_efecto_AE1D
+L 0xAE69 bola_sube_AE69
+L 0xAE96 bola_sube_AE96
+L 0xAEC8 bola_sube_AEC8
+L 0xAEE3 bola_reparte_AEE3
+L 0xAEFB bola_reparte_AEFB
+L 0xAF18 bola_avanza_AF18
+L 0xAF4F bola_avanza_AF4F
+L 0xAF5E bola_avanza_AF5E
+L 0xAF66 bola_avanza_AF66
+L 0xAF82 bola_bota_entre_4_AF82
+L 0xAFE7 bola_rueda_con_la_cuesta_AFE7
+L 0xB007 bola_rueda_con_la_cuesta_B007
+L 0xB0BB gasta_el_efecto_B0BB
+L 0xB0D2 se_para_B0D2
+L 0xB0DF se_para_B0DF
+L 0xB0F2 se_para_B0F2
+L 0xB15E mira_el_agujero_B15E
+L 0xB164 mira_el_agujero_B164
+L 0xB188 bola_dentro_B188
+L 0xB1A2 bola_dentro_B1A2
+L 0xB1BA mira_el_agujero_cerca_B1BA
+L 0xB262 por_16_y_8_B262
+L 0xB26A por_16_y_8_B26A
+L 0xB275 por_16_y_8_B275
+L 0xB27A por_16_y_8_B27A
+L 0xB2BE tira_del_efecto_B2BE
+L 0xB2DF tira_del_efecto_B2DF
+L 0xB2F7 vuela_B2F7
+L 0xB30F vuela_B30F
+L 0xB32A vuela_B32A
+L 0xB34A vuela_B34A
+L 0xB36D vuela_B36D
+L 0xB38E entre_2_si_no_es_menos_1_B38E
+L 0xB3A7 vuela_efecto_B3A7
+L 0xB3D2 vuela_efecto_B3D2
+L 0xB3E5 vuela_efecto_B3E5
+L 0xB3FD vuela_efecto_B3FD
+L 0xB41E vuela_efecto_B41E
+L 0xB436 vuela_efecto_B436
+L 0xB4A5 mira_el_suelo_B4A5
+L 0xB4EB quieta_B4EB
+L 0xB55B mira_el_green_B55B
+L 0xB590 sin_uso_suma_4_B590
+L 0xB5A8 entre_2_y_a_0_B5A8
+L 0xB616 pinta_la_bola_B616
+L 0xB61D pinta_la_bola_B61D
+L 0xB632 pinta_la_bola_B632
+L 0xB667 pinta_la_bola_B667
+L 0xB699 rumbo_de_la_bola_B699
+L 0xB6B4 b_veces_x2_B6B4
+L 0xB6C3 cuantos_ceros_delante_B6C3
+L 0xB6CB cuantos_ceros_delante_B6CB
+L 0xB6FB guarda_la_bola_del_2_B6FB
+L 0xB70C trae_la_bola_del_2_B70C
+L 0xB727 que_hay_debajo_B727
+L 0xB758 terreno_B758
+L 0xB769 terreno_B769
+L 0xB78E choca_con_un_arbol_B78E
+L 0xB7B2 choca_con_un_arbol_B7B2
+L 0xB7CE sale_del_arbol_B7CE
+L 0xB800 suma_b_B800
+L 0xB813 resta_b_B813
+L 0xB8D4 rumbo_divide_bit_B8D4
+L 0xB8D6 rumbo_divide_bit_B8D6
+L 0xB920 por_ordena_B920
+L 0xB940 por_pone_el_signo_B940
+L 0xB94F sin_uso_por_16_B94F
+L 0xB956 sin_uso_por_16_B956
+L 0xB960 sin_uso_entre_16_B960
+L 0xB96D sin_uso_entre_16_B96D
+L 0xB996 monta_tablas_B996
+L 0xB9AD monta_arcotangente_B9AD
+L 0xB9CB monta_seno_B9CB

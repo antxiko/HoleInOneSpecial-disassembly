@@ -1,0 +1,39 @@
+0x8040  # INIT (0x4040 en la cabecera: al encender el banco 0 esta tambien en 0x4000)
+0x971c  # H.TIMI: 0x809A lo mete en 0xFDA1
+0x9787  # H.KEYI: 0x80A0 lo mete en 0xFD9C
+0x8010  # tabla de saltos de 0x8010
+0x8013  # tabla de saltos de 0x8010
+0x8016  # tabla de saltos de 0x8010
+0x8019  # tabla de saltos de 0x8010
+0x801c  # tabla de saltos de 0x8010
+0x801f  # tabla de saltos de 0x8010
+0x8022  # tabla de saltos de 0x8010
+0x8025  # tabla de saltos de 0x8010
+0x8028  # tabla de saltos de 0x8010
+0x802b  # tabla de saltos de 0x8010
+0x802e  # tabla de saltos de 0x8010
+0x8031  # tabla de saltos de 0x8010
+0x8034  # tabla de saltos de 0x8010
+0x8037  # tabla de saltos de 0x8010
+0x803a  # tabla de saltos de 0x8010
+0x803d  # tabla de saltos de 0x8010
+0xb07e  # tabla 0xB062, que elige el terreno en 0xB061 (jp (hl)): calle y rough
+0xb091  # 0xB062: bunker
+0xb0a4  # 0xB062: green
+# codigo al que no llega nadie (ni call, ni jp, ni jr, ni tabla, en ningun banco): hermanas de las rutinas de al lado
+0x925d  # sin llamada: sonda del VDP
+0x92b7  # sin llamada: copia con LMMM desde DE
+0x92e8  # sin llamada: una linea (LINE)
+0x931c  # la usa la de 0x92E8
+0x9502  # sin llamada: un punto (PSET)
+0x9535  # sin llamada
+0xaa2a  # sin llamada
+0xb285  # sin llamada
+0xb58a  # sin llamada
+0xb7f5  # sin llamada: suma de 2 bytes
+0xb808  # sin llamada
+0xb81b  # sin llamada
+0xb837  # sin llamada
+0xb948  # sin llamada: multiplica HL por C
+0xb959  # sin llamada: divide
+0xb972  # sin llamada: divide

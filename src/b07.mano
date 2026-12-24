@@ -1,0 +1,69 @@
+B 0x4000 ===== LOS HOYOS DE WEST =====
+D 0x5365 0x561A m_oeste_01  WEST 1: par 5, 432 metros. 39 filas de 21 casillas
+D 0x518A 0x5365 m_oeste_02  WEST 2: par 4, 324 metros. 39 filas de 21 casillas
+D 0x4EF9 0x518A m_oeste_03  WEST 3: par 4, 330 metros. 39 filas de 21 casillas
+D 0x4D33 0x4EF9 m_oeste_04  WEST 4: par 3, 193 metros. 27 filas de 21 casillas
+D 0x4A41 0x4D33 m_oeste_05  WEST 5: par 5, 466 metros. 39 filas de 21 casillas
+D 0x4766 0x4A41 m_oeste_06  WEST 6: par 4, 332 metros. 39 filas de 21 casillas
+D 0x44B3 0x4766 m_oeste_07  WEST 7: par 4, 349 metros. 39 filas de 21 casillas
+D 0x42F6 0x44B3 m_oeste_08  WEST 8: par 3, 195 metros. 27 filas de 21 casillas
+D 0x4000 0x42F6 m_oeste_09  WEST 9: par 4, 339 metros. 39 filas de 21 casillas
+D 0x6AD0 0x6CB5 m_oeste_10  WEST 10: par 3, 179 metros. 27 filas de 21 casillas
+D 0x6822 0x6AD0 m_oeste_11  WEST 11: par 4, 375 metros. 39 filas de 21 casillas
+D 0x659F 0x6822 m_oeste_12  WEST 12: par 5, 434 metros. 39 filas de 21 casillas
+D 0x62BF 0x659F m_oeste_13  WEST 13: par 4, 337 metros. 39 filas de 21 casillas
+D 0x5FC9 0x62BF m_oeste_14  WEST 14: par 4, 328 metros. 39 filas de 21 casillas
+D 0x5CD5 0x5FC9 m_oeste_15  WEST 15: par 5, 431 metros. 39 filas de 21 casillas
+D 0x5B4B 0x5CD5 m_oeste_16  WEST 16: par 3, 191 metros. 27 filas de 21 casillas
+D 0x58EF 0x5B4B m_oeste_17  WEST 17: par 4, 355 metros. 39 filas de 21 casillas
+D 0x5700 0x58EF m_oeste_18  WEST 18: par 4, 288 metros. 27 filas de 21 casillas
+D 0x561A 0x5700 resto_b07_1  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee. Un trozo de un hoyo
+D 0x6CB5 0x6D00 resto_b07_2  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee
+B 0x6D00 ===== QUE HAY DEBAJO DE LA BOLA =====
+L 0x6D00 e_terreno_hoyo
+L 0x6D03 e_terreno_green
+L 0x6D06 terreno_hoyo  B y HL, el sitio; C, la altura. A: 1 calle, 2 rough... Acarreo si le da a un arbol
+C 0x6D09 hasta 8, el suelo y ya esta
+C 0x6D0E 0A, 0C y 0E: la copa de un arbol, segun en que suelo
+C 0x6D1C con altura, mira tambien donde se ve la bola
+L 0x6D3B terreno_hoyo_suelo  El que tape el arbol
+L 0x6D45 terreno_hoyo_copa  A ver si la altura le vale
+C 0x6D4A a 14 puntos o mas pasa por encima
+C 0x6D65 le ha dado: 6
+L 0x6D67 terreno_bien  Sin acarreo
+L 0x6D69 terreno_arbol  Con acarreo
+L 0x6D6B es_copa  Z si lo es
+L 0x6D74 es_tronco  Z si lo es
+L 0x6D7D suelo_del_tronco  El que hay al pie
+L 0x6D88 es_rough  2
+L 0x6D8B es_calle  0
+L 0x6D8E es_arena  3
+L 0x6D91 suelo_de_la_copa  El que hay debajo
+L 0x6D9E terreno_de  La casilla, y lo que es
+C 0x6DA2 los dibujos de EAST y los de WEST no valen lo mismo
+L 0x6DAB terreno_de_casilla  En la tabla del campo
+C 0x6DBF de 10 en adelante, la casilla tiene de todo: hay que mirar dentro
+L 0x6DC8 casilla_de  HL = fila por 21 mas columna
+L 0x6DEF terreno_dentro  Cada casilla partida en 4 x 4 trozos de dos puntos
+L 0x6E0E terreno_green  Lo mismo, en la vista de cerca
+D 0x6E33 0x6F33 t_terreno_este  Que es cada casilla de EAST: 0 calle, 2 rough, 3 arena, 4 agua, 5 fuera... o, de 10 en adelante, cual de las que van a trozos
+D 0x6F33 0x7033 t_terreno_oeste  Lo mismo, de WEST
+D 0x7033 0x7A13 t_trozos  Las que van a trozos: 16 por casilla
+D 0x7A13 0x7B13 t_terreno_green  Que es cada casilla de la vista de cerca
+D 0x7B13 0x7F00 t_trozos_green  Y sus trozos
+D 0x7F00 0x8000 relleno_b07  Sin usar: todo FF
+C 0x6D15 a mas de 14, solo cuenta el suelo
+C 0x6D28 donde se ve la bola, no donde esta
+C 0x6D56 lo mismo
+C 0x6D63 un arbol
+C 0x6D69 le ha dado
+C 0x6D9F la tabla de EAST
+C 0x6DA8 la de WEST
+C 0x6DC2 las que van a trozos
+C 0x6DCB en filas de ocho lineas
+C 0x6DE0 por 5
+C 0x6DE6 por 21
+C 0x6DF1 cual de ellas
+C 0x6DFC de dos en dos puntos
+C 0x6E01 de dos en dos lineas
+C 0x6E27 lisa?

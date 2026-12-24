@@ -1,0 +1,9 @@
+B 0x4000 ===== EL GREEN DE CERCA, LAS TABLAS Y LA GOLFISTA =====
+D 0x4000 0x53AE h_green  La hoja 7, comprimida: las casillas de la vista de cerca del green
+D 0x53AE 0x5500 resto_b05_1  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee
+D 0x5500 0x6A8E h_tablas  La hoja 6, comprimida: la tarjeta, la clasificacion, los nombres y el tiempo
+D 0x6A8E 0x6B00 resto_b05_2  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee
+D 0x6B00 0x7AE6 h_golfista  La hoja 3, comprimida: la golfista, a la linea 0x140
+D 0x7AE6 0x7B00 resto_b05_3  Restos: lo que habia en la memoria al preparar la ROM. Nada los lee
+D 0x7B00 0x8000 relleno_b05  Sin usar: todo FF
+# --- AUTO (tools/anota.py): no tocar a mano, se reescribe ---

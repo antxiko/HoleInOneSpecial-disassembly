@@ -1,0 +1,3 @@
+0x4b06  # tabla de saltos del principio: nadie la usa desde fuera
+0x4053  # nadie la llama
+0x4ca5  # nadie llega: el `jp 0x4CC9` de antes se la salta siempre
