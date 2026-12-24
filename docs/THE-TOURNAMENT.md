@@ -44,7 +44,7 @@ To the number it adds **how good** the golfer is, from 0 to 9, and takes off **t
 
 After the second day only the first 50 go on. If you do not make it, it is over. If two are playing and only one makes it, the computer takes over the other, as another golfer.
 
-If first place ends in a tie and you are in it, there is a **PLAY OFF**, from hole 16, and the first to win a hole wins. The same goes for a match play game that ends level. That last one we have played; the cut and the tournament play-off are read from the listing.
+If first place ends in a tie and you are in it, there is a **PLAY OFF**, from hole 16, and the first to win a hole wins. The same goes for a match play game that ends level. That last one was checked by running the game; the cut and the tournament play-off are read from the listing.
 
 ![champion](imagenes/campeon.png)
 

@@ -44,7 +44,7 @@ Al número se le suma **lo bueno que es** el golfista, de 0 a 9, y se le resta *
 
 Al acabar el segundo día solo siguen los 50 primeros. Si no pasas, se acabó. Si juegan dos y solo pasa uno, el otro lo sigue llevando el ordenador, con otro golfista.
 
-Si el primer puesto acaba en empate y uno de los empatados eres tú, hay **desempate**: PLAY OFF, desde el hoyo 16, y gana el primero que gane un hoyo. En una partida por hoyos que acaba igualada, también. Este último lo hemos jugado; el corte y el desempate del torneo están leídos en el listado.
+Si el primer puesto acaba en empate y uno de los empatados eres tú, hay **desempate**: PLAY OFF, desde el hoyo 16, y gana el primero que gane un hoyo. En una partida por hoyos que acaba igualada, también. Este último está comprobado ejecutando el juego; el corte y el desempate del torneo están leídos en el listado.
 
 ![campeón](../imagenes/campeon.png)
 
